@@ -90,12 +90,12 @@ jobs:
           EOF
 
   # -----------------------------------------------------------
-  # Stage 2: Deploy to Hostinger via FTPS (Production Target)
+  # Stage 2: Deploy to Hostinger via FTPS (Disabled - Migrated to Cloud Run)
   # -----------------------------------------------------------
   deploy-hostinger:
     name: Deploy to Hostinger (stackmf.com)
     needs: validate
-    if: (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: false
     continue-on-error: true
     runs-on: ubuntu-latest
     steps:
@@ -122,12 +122,12 @@ jobs:
             **/README.md
 
   # -----------------------------------------------------------
-  # Stage 3: Deploy Backup / Staging Mirror to GitHub Pages
+  # Stage 3: Deploy Backup / Staging Mirror to GitHub Pages (Disabled - Cloud Run Primary)
   # -----------------------------------------------------------
   deploy-github-pages:
     name: Deploy Preview to GitHub Pages
     needs: validate
-    if: (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

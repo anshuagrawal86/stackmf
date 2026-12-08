@@ -35,7 +35,9 @@ def main():
 
     tree = ET.parse('sitemap.xml')
     urls = tree.getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')
-    assert len(urls) == 100, f"Expected 100 sitemap URLs, got {len(urls)}"
+    posts = json.load(open('blog/posts.json', encoding='utf-8'))
+    expected_urls = len(posts) + 4
+    assert len(urls) == expected_urls, f"Expected {expected_urls} sitemap URLs, got {len(urls)}"
     print(f"Sitemap XML check PASSED ({len(urls)} URLs)!")
 
     # Verify all generated HTML files have valid JSON-LD and GA4
