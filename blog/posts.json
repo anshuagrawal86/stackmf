@@ -1,5 +1,22 @@
 [
   {
+    "slug": "db2-sqlcode-805-dbrm-package-not-found",
+    "title": "Resolving DB2 SQLCODE -805: DBRM / Package Not Found in Plan Collection",
+    "date": "2026-12-08",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "SQLCODE -805",
+      "DBRM",
+      "Package",
+      "BIND",
+      "PKLIST",
+      "COBOL"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "DB2 SQLCODE -805 indicates that the consistency token or package name of an executing COBOL module cannot be found in the bound plan's PKLIST. Learn how to inspect SYSIBM.SYSPACKAGE, fix PKLIST collections, and align compile/bind pipelines."
+  },
+  {
     "slug": "cobol-file-status-39-record-length-mismatch",
     "title": "Fixing COBOL File Status 39: Dataset Attribute & Record Length Mismatches in JCL",
     "date": "2026-12-08",
