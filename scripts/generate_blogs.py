@@ -4,6 +4,7 @@ import json
 import datetime
 from blogs_data import ARTICLES
 from blogs_data_additional import ADDITIONAL_ARTICLES
+from blogs_data_queue import QUEUED_ARTICLES
 
 SITE_URL = "https://stackmf.com"
 BLOG_DIR = os.path.join(os.path.dirname(__file__), "..", "blog")
@@ -135,55 +136,227 @@ def markdown_to_html(md_text):
 
 def optimize_seo_title(article):
     """
-    Produces front-loaded, exact-match SEO title tags (< 65 chars)
-    that prioritize high-volume developer search queries (S0C7, S0C4, SQLCODE, Broadcom migration, etc.).
+    Produces front-loaded, high-CTR exact-match SEO title tags (< 60 chars)
+    that prioritize high-volume developer search queries (S0C7, S322, DB2 911/904, S0C4, Broadcom migration, etc.).
+    Uses high-converting trigger words: [FIXED], [SOLVED], [RESOLVED], [PLAYBOOK], [GUIDE].
     """
     clean = article['title'].strip()
     slug = article['slug'].lower()
     
-    # Exact-match high-priority queries
+    # Priority high-impression queries from live Google Search Console telemetry
     if "which-company" in slug:
         return "Which Company Can Help with Mainframes Broadcom Tool Migration? | StackMF"
-    if "soc7" in slug or "s0c7" in clean.lower():
-        return "S0C7 / SOC7 ABEND Fix: COBOL Data Exception (COMP-3) | StackMF"
-    if "soc4" in slug or "s0c4" in clean.lower():
-        return "S0C4 / SOC4 ABEND Fix: Protection Exception & Linkage Pointers | StackMF"
-    if "soc1" in slug or "s0c1" in clean.lower():
-        return "S0C1 / SOC1 ABEND Fix: Operation Exception & Unresolved Calls | StackMF"
-    if "sb37" in slug or "b37" in clean.lower() or "d37" in clean.lower():
-        return "Sx37 Out-of-Space ABEND Fix: B37, D37, E37 Resolution | StackMF"
-    if "asra" in slug:
-        return "CICS ASRA ABEND Fix: Program Check & Memory Overwrite | StackMF"
-    if "aica" in slug:
-        return "CICS AICA ABEND Fix: Runaway Task & Storage Violations | StackMF"
+    if "s322" in slug or "s222" in slug:
+        return "[FIXED] S322 & S222 ABEND: CPU Time Limit & JCL TIME Fix | StackMF"
     if "911" in slug or "904" in slug:
-        return "DB2 SQLCODE -911 & -904 Fix: Deadlocks & Timeouts | StackMF"
-    if "status-92" in slug:
-        return "VSAM File Status 92 & 93 Fix: Dynamic Allocation Conflicts | StackMF"
+        return "[RESOLVED] DB2 SQLCODE -911 & -904 (00C90088 / 00C9008E) | StackMF"
+    if "soc7" in slug or "s0c7" in clean.lower():
+        return "[SOLVED] S0C7 / 0C7 ABEND in COBOL: Instant COMP-3 Fix | StackMF"
+    if "soc4" in slug or "s0c4" in clean.lower():
+        return "[FIXED] S0C4 / 0C4 ABEND in COBOL & Mainframe: Instant Fix | StackMF"
+    if "soc1" in slug or "s0c1" in clean.lower():
+        return "[FIXED] S0C1 / 0C1 ABEND: Operation Exception & Call Fix | StackMF"
+    if "s806" in slug:
+        return "[FIXED] ABEND S806: CSV003I Load Module Not Found Fix | StackMF"
+    if "sb37" in slug or "b37" in clean.lower() or "d37" in clean.lower():
+        return "[SOLVED] B37, D37, E37 Space ABENDs: Instant JCL SPACE Fix | StackMF"
+    if "501" in slug or "502" in slug:
+        return "[SOLVED] DB2 SQLCODE -501 & -502: Cursor State & Fetch Fix | StackMF"
+    if "u0778" in slug or "u0777" in slug:
+        return "[SOLVED] U0778 & U0777 ABEND: IMS DC Deadlock & Pseudoabend | StackMF"
+    if "vsam-rls" in slug:
+        return "[GUIDE] VSAM RLS: Record-Level Sharing Tuning & Deadlock Fix | StackMF"
+    if "status-92" in slug or "status-93" in slug:
+        return "[FIXED] VSAM File Status 92 & 93: Dynamic Allocation Conflict | StackMF"
     if "status-35" in slug:
-        return "VSAM File Status 35 Fix: File Not Found & JCL DD Miss | StackMF"
+        return "[FIXED] VSAM File Status 35: File Not Found & JCL DD Fix | StackMF"
+    if "automating-ca7-migration" in slug:
+        return "[PLAYBOOK] Replace CA-7 Edition: Stonebranch & Control-M | StackMF"
     if "ca7" in slug or "ca-7" in slug:
-        return "CA-7 Migration Guide: Modernizing to Stonebranch & Control-M | StackMF"
+        return "[GUIDE] CA-7 Workload Automation Fix & Migration | StackMF"
     if "endevor" in slug:
-        return "Broadcom Endevor to Git Migration: Modern DevOps Guide | StackMF"
+        return "[GUIDE] Replacing CA Endevor with Git & Zowe: 5-Step Playbook | StackMF"
     if "ezt-to-imu" in slug:
-        return "Migrating Easytrieve Plus to COBOL via IBM IMU (FSCCL1) | StackMF"
+        return "[PLAYBOOK] Migrating Easytrieve Plus to COBOL via IBM IMU | StackMF"
+    if "telon" in slug:
+        return "[PLAYBOOK] CA Telon to CICS BMS Migration: Modernization | StackMF"
+    if "asra" in slug:
+        return "[FIXED] CICS ASRA ABEND: Program Check & CEDF Debugging | StackMF"
+    if "aica" in slug:
+        return "[FIXED] CICS AICA ABEND: Runaway Task & Loop Resolution | StackMF"
+    if "s0c9" in slug:
+        return "[FIXED] S0C9 ABEND: Fixed-Point Divide Exception in COBOL | StackMF"
+    if "s878" in slug or "s80a" in slug:
+        return "[SOLVED] S878 & S80A ABEND: Out of Virtual Storage & REGION | StackMF"
+    if "803" in slug:
+        return "[FIXED] DB2 SQLCODE -803: Duplicate Key Violation Fix | StackMF"
+    if "818" in slug:
+        return "[FIXED] DB2 SQLCODE -818: Timestamp Consistency Token Fix | StackMF"
+    if "rexx" in slug:
+        return "[CHEATSHEET] REXX Automation for ISPF & TSO: Script Library | StackMF"
+    if "kafka" in slug:
+        return "[GUIDE] Mainframe Kafka Event Streaming & CDC Integration | StackMF"
+    if "zos-connect" in slug:
+        return "[GUIDE] z/OS Connect REST API: Expose COBOL & CICS Microservices | StackMF"
 
-    for prefix in ["Resolving ABEND ", "Resolving ", "Diagnosing ", "Mastering ", "Demystifying ", "Comprehensive Guide to ", "Complete Guide: "]:
+    for prefix in ["Resolving ABEND ", "Resolving ", "Diagnosing ", "Fixing ABEND ", "Fixing ", "Mastering ", "Demystifying ", "Comprehensive Guide to ", "Complete Guide: "]:
         if clean.startswith(prefix):
             clean = clean[len(prefix):]
             break
 
+    is_diag = any(x in slug for x in ['abend', 'soc', 's0c', 'status', 'sqlcode', 'asra', 'aica', 'aey', 'u4038', 'u077', '00c'])
+    tag = "[FIXED] " if is_diag else "[GUIDE] "
     brand = " | StackMF"
-    max_len = 65 - len(brand)
+    max_len = 58 - len(brand) - len(tag)
     if len(clean) > max_len:
         parts = clean[:max_len].rsplit(' ', 1)
-        if len(parts) > 1 and len(parts[0]) > 25:
+        if len(parts) > 1 and len(parts[0]) > 20:
             clean = parts[0]
         else:
             clean = clean[:max_len]
 
-    return f"{clean}{brand}"
+    return f"{tag}{clean}{brand}"
+
+def optimize_meta_description(article):
+    """
+    Produces front-loaded, ultra-high-converting meta descriptions (< 155 chars)
+    designed to maximize organic Click-Through Rate (CTR) on Google SERP.
+    """
+    slug = article['slug'].lower()
+    tldr = article.get('tldr', '').strip()
+
+    if "which-company" in slug:
+        return "Compare top enterprise firms for Broadcom mainframe migration (CA-7, Endevor, File-AID). Full vendor rankings, pricing models, SLAs, and migration playbooks."
+    if "s322" in slug:
+        return "[FIXED] Step-by-step fix for ABEND S322 & S222 in mainframe JCL. Instant TIME=(minutes,seconds) syntax, TIME=1440 bypass, loop debugging, and JWT tuning."
+    if "911" in slug or "904" in slug:
+        return "[RESOLVED] Fix DB2 SQLCODE -911, -904, DSNT375I & reason codes 00C90088, 00C9008E, 00C90084. Immediate resolution: Lock tuning, WITH UR, and commit retry."
+    if "soc7" in slug:
+        return "[SOLVED] Step-by-step fix for ABEND S0C7 / 0C7 in COBOL. Locate failing offset in CEE3207S CEEDUMP, fix invalid COMP-3 data, and enforce NUMERIC checks."
+    if "soc4" in slug:
+        return "[FIXED] Step-by-step fix for ABEND S0C4 / 0C4 in COBOL & mainframe. Resolve CEE3204S PIC 4/10/11 protection exceptions, LINKAGE SECTION pointers, and bounds."
+    if "soc1" in slug:
+        return "[FIXED] Step-by-step fix for ABEND S0C1 / 0C1 (Operation Exception). Resolve branch to 0, missing/unresolved LOAD modules, and invalid memory addresses."
+    if "s806" in slug:
+        return "[FIXED] Step-by-step fix for ABEND S806 (CSV003I Module Not Found). Instant resolution for missing load modules in STEPLIB, JOBLIB, and LNKLST."
+    if "sb37" in slug or "b37" in slug or "d37" in slug:
+        return "[SOLVED] Immediate fix for Sx37 space abends (B37, D37, E37). JCL primary/secondary SPACE overrides, volume allocation, and SMS data class tuning."
+    if "501" in slug or "502" in slug:
+        return "[SOLVED] Fix DB2 SQLCODE -501 & -502 cursor state errors. Immediate resolution for cursor not open, cursor already open, and multi-row fetch logic."
+    if "u0778" in slug:
+        return "[SOLVED] Resolve IMS DC U0778 & U0777 deadlock abends. Database intent scheduling, buffer lock contention, and automated pseudoabend recovery."
+    if "vsam-rls" in slug:
+        return "[GUIDE] VSAM Record-Level Sharing (RLS) setup & tuning. Eliminate share option conflicts, buffer deadlocks, and cross-system lock delays in Sysplex."
+    if "status-92" in slug or "status-93" in slug:
+        return "[FIXED] Fix VSAM File Status 92 & 93. Resolve dynamic allocation conflicts, data set open/close race conditions, and SHROPT lock collisions in batch."
+    if "status-35" in slug:
+        return "[FIXED] Fix VSAM File Status 35 (File Not Found). Resolve missing JCL DD statements, dataset catalog mismatches, and dynamic allocation errors."
+    if "automating-ca7-migration" in slug:
+        return "[PLAYBOOK] Replace CA-7 Workload Automation Edition with Stonebranch or Control-M (vs ActiveBatch). Automated SASSSB01 extraction & zero-downtime cutover."
+    if "endevor" in slug:
+        return "[GUIDE] 5-step playbook to replace Broadcom Endevor with Git & Zowe. Automated package extraction, processor translation, and IBM DBB pipeline setup."
+
+    is_diag = any(x in slug for x in ['abend', 'soc', 's0c', 'status', 'sqlcode', 'asra', 'aica', 'aey', 'u4038', 'u077', '00c'])
+    if is_diag:
+        prefix = f"[RESOLVED] Step-by-step fix for {article['title'][:32]}. "
+        rem = 153 - len(prefix)
+        desc = prefix + tldr[:rem].rsplit(' ', 1)[0] + "."
+        return desc
+    else:
+        prefix = f"[GUIDE] {article['title'][:35]}. "
+        rem = 153 - len(prefix)
+        desc = prefix + tldr[:rem].rsplit(' ', 1)[0] + "."
+        return desc
+
+def build_quick_lookup_html(article):
+    """Injects exact-match Position-0 Quick Reference tables for top search query clusters."""
+    slug = article['slug'].lower()
+    if "911" in slug or "904" in slug:
+        return """
+      <div class="mt-5 pt-4 border-t border-white/10">
+        <div class="text-xs font-mono uppercase tracking-wider text-neon-cyan font-bold mb-2">DB2 Reason Code &amp; Message Quick Lookup (00C90088 / 00C9008E / DSNT375I)</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-950/70">
+            <thead class="bg-black/60 text-neon-cyan border-b border-white/10">
+              <tr><th class="p-2.5">Code / Message</th><th class="p-2.5">Meaning</th><th class="p-2.5">Immediate Production Fix</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="p-2.5 font-bold text-white">00C90088</td><td class="p-2.5">Deadlock (-911) — two units of work waiting on each other</td><td class="p-2.5">Standardize table update order; add COMMIT every 500–1000 rows</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">00C9008E</td><td class="p-2.5">Lock Timeout (-911 / -904) — IRLM resource wait exceeded</td><td class="p-2.5">Check DSNT375I/DSNT501I holder job; use WITH UR on read queries</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">00C90084</td><td class="p-2.5">Resource Unavailable (-904) — Tablespace/index in COPY/STOP/UT</td><td class="p-2.5">Run -DISPLAY DATABASE(*) SPACENAM(*) RESTRICT; wait or start RW</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">DSNT375I / DSNT501I</td><td class="p-2.5">Console deadlock/timeout victim &amp; holder plan diagnostic</td><td class="p-2.5">Inspect holder correlation ID &amp; PLAN/PACKAGE; switch to ROW locking</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+    if "soc4" in slug:
+        return """
+      <div class="mt-5 pt-4 border-t border-white/10">
+        <div class="text-xs font-mono uppercase tracking-wider text-neon-cyan font-bold mb-2">S0C4 / 0C4 Protection Exception Quick Lookup (CEE3204S)</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-950/70">
+            <thead class="bg-black/60 text-neon-cyan border-b border-white/10">
+              <tr><th class="p-2.5">Reason / PIC</th><th class="p-2.5">Common COBOL / Mainframe Trigger</th><th class="p-2.5">Immediate Fix</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="p-2.5 font-bold text-white">PIC 4 (Protection)</td><td class="p-2.5">Writing to protected key storage or unpassed CALL USING parameter</td><td class="p-2.5">Match caller/callee LINKAGE SECTION parameter count &amp; order</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">PIC 10 / 11 (Page Fault)</td><td class="p-2.5">Subscript out-of-bounds or accessing file record after CLOSE / before OPEN</td><td class="p-2.5">Compile with SSRANGE; initialize index &amp; check AT END / OPEN status</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">STOP RUN missing</td><td class="p-2.5">Subprogram falls through or main falls past GOBACK into invalid address</td><td class="p-2.5">Ensure GOBACK in called modules and STOP RUN / GOBACK in main</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+    if "soc7" in slug:
+        return """
+      <div class="mt-5 pt-4 border-t border-white/10">
+        <div class="text-xs font-mono uppercase tracking-wider text-neon-cyan font-bold mb-2">3-Step S0C7 / 0C7 CEEDUMP Offset Finder (CEE3207S)</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-950/70">
+            <thead class="bg-black/60 text-neon-cyan border-b border-white/10">
+              <tr><th class="p-2.5">Step</th><th class="p-2.5">Where to Look</th><th class="p-2.5">Action</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="p-2.5 font-bold text-white">1. Find Offset</td><td class="p-2.5">SYSOUT / CEEDUMP Traceback</td><td class="p-2.5">Note the hex offset next to the failing COBOL program entry</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">2. Match Line</td><td class="p-2.5">Compiler Listing (OFFSET / LIST)</td><td class="p-2.5">Match hex offset to exact COBOL verb (ADD, COMPUTE, IF NUMERIC)</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">3. Fix COMP-3</td><td class="p-2.5">Inspect record hex (X'4040'/X'0000')</td><td class="p-2.5">Add INITIALIZE on WORKING-STORAGE &amp; IF field IS NUMERIC guard</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+    if "s322" in slug:
+        return """
+      <div class="mt-5 pt-4 border-t border-white/10">
+        <div class="text-xs font-mono uppercase tracking-wider text-neon-cyan font-bold mb-2">S322 vs S222 Quick Resolution Matrix</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-950/70">
+            <thead class="bg-black/60 text-neon-cyan border-b border-white/10">
+              <tr><th class="p-2.5">ABEND Code</th><th class="p-2.5">Trigger</th><th class="p-2.5">Instant JCL / Code Fix</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="p-2.5 font-bold text-white">ABEND S322</td><td class="p-2.5">Step/Job CPU TIME limit exceeded</td><td class="p-2.5">Increase TIME=(120,00) or TIME=NOLIMIT; check COBOL PERFORM UNTIL loop</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">ABEND S222</td><td class="p-2.5">Operator / Monitor CANCEL command</td><td class="p-2.5">Inspect SYSLOG/JESMSGLG for wait/lock contention; release ENQ or restart step</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+    if "automating-ca7-migration" in slug:
+        return """
+      <div class="mt-5 pt-4 border-t border-white/10">
+        <div class="text-xs font-mono uppercase tracking-wider text-neon-cyan font-bold mb-2">CA-7 Workload Automation Edition Replacement Comparison</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-950/70">
+            <thead class="bg-black/60 text-neon-cyan border-b border-white/10">
+              <tr><th class="p-2.5">Target Platform</th><th class="p-2.5">Best For</th><th class="p-2.5">CA-7 Parity &amp; Cost Impact</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="p-2.5 font-bold text-white">Stonebranch UAC</td><td class="p-2.5">Hybrid z/OS + Cloud event orchestration</td><td class="p-2.5">Full z/OS agent, VRM &amp; dataset triggers; 45–60% lower license TCO</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">BMC Control-M</td><td class="p-2.5">Large batch shops already standardized on BMC</td><td class="p-2.5">Native INCONTROL/CTM conversion utilities with 100% JCL parity</td></tr>
+              <tr><td class="p-2.5 font-bold text-white">ActiveBatch</td><td class="p-2.5">Distributed-first enterprises reducing mainframe footprint</td><td class="p-2.5">Lower entry cost for distributed workflows; requires z/OS agent bridge</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+    return ""
 
 def get_article_keywords(article):
     """Generates rich exact-match keyword variations and technical synonyms for search engines."""
@@ -196,15 +369,15 @@ def get_article_keywords(article):
     elif "soc7" in slug or "s0c7" in title_lower:
         kw.extend(["S0C7", "SOC7", "0C7", "abend s0c7", "abend 0c7", "data exception", "CEE3207S", "COMP-3", "packed decimal", "NUMVAL"])
     elif "soc4" in slug or "s0c4" in title_lower:
-        kw.extend(["S0C4", "SOC4", "0C4", "abend s0c4", "protection exception", "linkage section", "addressing exception", "BASSM"])
+        kw.extend(["S0C4", "SOC4", "0C4", "abend s0c4", "s0c4 abend in cobol", "s0c4 abend in mainframe", "CEE3204S", "protection exception", "linkage section", "addressing exception", "BASSM"])
     elif "soc1" in slug or "s0c1" in title_lower:
-        kw.extend(["S0C1", "SOC1", "0C1", "operation exception", "unresolved call", "missing module"])
+        kw.extend(["S0C1", "SOC1", "0C1", "abend s0c1", "operation exception", "unresolved call", "missing module"])
     elif "911" in slug or "904" in slug:
-        kw.extend(["SQLCODE -911", "SQLCODE -904", "DB2 deadlock", "resource unavailable", "00C90088", "DSNT408I"])
+        kw.extend(["SQLCODE -911", "SQLCODE -904", "DB2 deadlock", "resource unavailable", "00C90088", "00C9008E", "00C90084", "DSNT375I", "DSNT501I", "DSNT408I"])
     elif "vsam" in slug:
         kw.extend(["VSAM", "file status 92", "file status 93", "file status 35", "IDC3009I", "dynamic allocation", "VERIFY"])
     elif "ca7" in slug or "ca-7" in slug:
-        kw.extend(["CA-7", "CA 7", "Stonebranch", "Control-M", "SASSSB01", "workload automation"])
+        kw.extend(["CA-7", "CA 7", "replace ca 7 edition", "CA-7 Workload Automation Edition", "Stonebranch", "ActiveBatch", "Control-M", "SASSSB01", "workload automation"])
     elif "endevor" in slug:
         kw.extend(["Endevor", "CA Endevor", "Git", "Zowe", "IBM DBB", "BC1PFP00", "SCM migration"])
 
@@ -434,18 +607,22 @@ def generate_article_page(article, all_articles):
 
     # High-ranking exact-match SEO Title & Keywords
     seo_title = optimize_seo_title(article)
+    seo_description = optimize_meta_description(article)
     article_keywords = ", ".join(get_article_keywords(article))
+    quick_lookup_html = build_quick_lookup_html(article)
 
     display_h1 = article['title']
     slug_lower = article['slug'].lower()
     if "which-company" in slug_lower:
         display_h1 = "Which Company Can Help with Mainframes Broadcom Tool Migration? Top Providers & Evaluation Guide"
     elif "soc7" in slug_lower or "s0c7" in slug_lower:
-        display_h1 = "S0C7 / SOC7 ABEND: Resolving Data Exception in COBOL Packed-Decimal (COMP-3)"
+        display_h1 = "S0C7 / SOC7 / 0C7 ABEND: Resolving Data Exception in COBOL Packed-Decimal (COMP-3)"
     elif "soc4" in slug_lower or "s0c4" in slug_lower:
-        display_h1 = "S0C4 / SOC4 ABEND: Resolving Protection Exception & Linkage Pointers"
+        display_h1 = "S0C4 / SOC4 / 0C4 ABEND: Resolving Protection Exception in COBOL & Mainframe"
     elif "soc1" in slug_lower or "s0c1" in slug_lower:
-        display_h1 = "S0C1 / SOC1 ABEND: Resolving Operation Exception & Missing Modules"
+        display_h1 = "S0C1 / SOC1 / 0C1 ABEND: Resolving Operation Exception & Missing Modules"
+    elif "911" in slug_lower or "904" in slug_lower:
+        display_h1 = "DB2 SQLCODE -911 & -904 (00C90088 / 00C9008E / DSNT375I) Deadlock & Timeout Fix"
     is_diagnostic = any(x in slug_lower for x in ['abend', 'soc', 's0c', 'sb37', 'status', 'sqlcode', 'asra', 'aica', 'aey9', 'u4038', 'u077', '00c', 'split', 'deadlock'])
 
     if "which-company" in slug_lower:
@@ -518,10 +695,18 @@ def generate_article_page(article, all_articles):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MQL0MNZDE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-3MQL0MNZDE');
+  </script>
   
   <title>{seo_title}</title>
   <meta name="title" content="{seo_title}">
-  <meta name="description" content="{article['tldr']}">
+  <meta name="description" content="{seo_description}">
   <meta name="keywords" content="{article_keywords}">
   <meta name="author" content="Anshu - StackMF Technologies">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -531,7 +716,7 @@ def generate_article_page(article, all_articles):
   <meta property="og:type" content="article">
   <meta property="og:url" content="{article_url}">
   <meta property="og:title" content="{seo_title}">
-  <meta property="og:description" content="{article['tldr']}">
+  <meta property="og:description" content="{seo_description}">
   <meta property="og:site_name" content="StackMF Technologies LLP">
   <meta property="article:published_time" content="{article['date']}T08:00:00+00:00">
   <meta property="article:section" content="{article['category']}">
@@ -539,7 +724,7 @@ def generate_article_page(article, all_articles):
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{seo_title}">
-  <meta name="twitter:description" content="{article['tldr']}">
+  <meta name="twitter:description" content="{seo_description}">
 
   <link rel="icon" type="image/png" sizes="32x32" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=32,h=32,fit=crop,f=png/ALpXb5J8LKfeaWNX/logo-YZ9nXvEj8KiMb60r.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -689,6 +874,32 @@ def generate_article_page(article, all_articles):
       <p class="text-white text-base sm:text-lg leading-relaxed font-medium">
         {article['tldr']}
       </p>
+
+      <!-- 3-Step Position 0 Snippet Extractor Cards -->
+      <div class="mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10">
+          <div class="text-neon-cyan font-bold mb-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan"></span>
+            <span>1. Target Signature</span>
+          </div>
+          <div class="text-slate-300 truncate">{attr2_val}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10">
+          <div class="text-neon-emerald font-bold mb-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-neon-emerald"></span>
+            <span>2. Subsystem</span>
+          </div>
+          <div class="text-slate-300 truncate">{attr1_val}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10">
+          <div class="text-amber-400 font-bold mb-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>3. Target Resolution</span>
+          </div>
+          <div class="text-slate-300 truncate">{attr3_val}</div>
+        </div>
+      </div>
+      {quick_lookup_html}
     </div>
 
     <!-- Section 1 -->
@@ -816,6 +1027,32 @@ def generate_article_page(article, all_articles):
       </h3>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         {related_cards_html}
+      </div>
+    </section>
+
+    <!-- Section 7b: High-Priority Incident Triage Quick Links (Topical Silo) -->
+    <section class="mb-14 p-6 rounded-2xl bg-slate-900/60 border border-white/10">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <h4 class="text-sm font-mono uppercase tracking-wider text-neon-cyan font-bold flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-neon-amber"></i>
+          High-Priority z/OS Incident Triage Quick Links
+        </h4>
+        <span class="text-xs font-mono text-slate-400">Production Root Cause Index</span>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <a href="/blog/db2-sqlcode-911-904-resource-unavailable-deadlocks.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">DB2 SQLCODE -911 / -904</a>
+        <a href="/blog/s322-s222-cpu-time-limit-batch-abends.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">ABEND S322 / S222 (CPU Limit)</a>
+        <a href="/blog/soc7-data-exception-cobol-packed-decimal.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">ABEND S0C7 (Data Exception)</a>
+        <a href="/blog/soc4-protection-exception-linkage-pointer.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">ABEND S0C4 (Protection Exception)</a>
+        <a href="/blog/s0c1-operation-exception-cics-load.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">ABEND S0C1 (Operation Exception)</a>
+        <a href="/blog/s806-load-module-not-found-steplib-debugging.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">ABEND S806 (Module Not Found)</a>
+        <a href="/blog/sb37-sd37-se37-space-abends-jcl.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">Sx37 (B37 / D37 / E37 Space)</a>
+        <a href="/blog/db2-sqlcode-501-502-cursor-state-errors.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">DB2 SQLCODE -501 / -502</a>
+        <a href="/blog/vsam-file-status-92-93-dynamic-allocation.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">VSAM Status 92 / 93</a>
+        <a href="/blog/replacing-broadcom-endevor-with-git-zowe.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">Endevor to Git / DBB</a>
+        <a href="/blog/automating-ca7-migration-to-stonebranch-controlm.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">CA-7 to Stonebranch</a>
+        <a href="/blog/which-company-can-help-with-mainframes-broadcom-tool-migration.html" class="px-3 py-1.5 rounded-lg bg-neon-emerald/10 border border-neon-emerald/30 text-neon-emerald hover:text-white transition font-bold">Broadcom Migration Companies</a>
+        <a href="/broadcom-replacement.html" class="px-3 py-1.5 rounded-lg bg-neon-amber/10 border border-neon-amber/30 text-amber-400 hover:text-white transition font-bold">Broadcom Replacement Hub</a>
       </div>
     </section>
 
@@ -997,19 +1234,27 @@ def generate_blog_index(articles):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MQL0MNZDE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3MQL0MNZDE');
+  </script>
   
-  <title>Mainframe Knowledge Base & Engineering Blog | StackMF</title>
-  <meta name="title" content="Mainframe Knowledge Base & Engineering Blog | StackMF">
-  <meta name="description" content="Explore __COUNT__+ production-tested technical guides for IBM z/OS Mainframe engineers: Resolving S0C7/S0C4 ABENDs, DB2 SQL optimization, CICS/VSAM tuning, REXX automation, and Broadcom replacement.">
-  <meta name="keywords" content="mainframe blog, cobol errors, db2 sql tuning, cics asra abend, vsam file status 93, ca-7 replacement, endevor to git, z/os connect, stackmf">
+  <title>Mainframe Troubleshooting Runbooks: ABENDs, DB2, Broadcom | StackMF</title>
+  <meta name="title" content="Mainframe Troubleshooting Runbooks: ABENDs, DB2, Broadcom | StackMF">
+  <meta name="description" content="__COUNT__+ verified IBM z/OS runbooks: Instant fixes for S0C4, S0C7, S322, S806, S0C1 ABENDs, DB2 SQLCODE -911/-904 (00C90088), VSAM status codes, and Broadcom CA-7/Endevor migration.">
+  <meta name="keywords" content="mainframe runbooks, s0c4 abend, s0c7 abend, s322 abend, db2 sqlcode -911, 00c90088, vsam file status 92, replace ca-7, endevor to git, stackmf">
   <meta name="author" content="StackMF Technologies LLP">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="__SITE_URL__/blog/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="__SITE_URL__/blog/">
-  <meta property="og:title" content="StackMF Mainframe Engineering & Modernization Knowledge Base">
+  <meta property="og:title" content="Mainframe Troubleshooting Runbooks: ABENDs, DB2, Broadcom | StackMF">
   <meta property="og:description" content="Production-tested troubleshooting for COBOL, DB2, CICS, VSAM, IMS, REXX, Endevor, ChangeMan, and CA-7.">
 
   <link rel="icon" type="image/png" sizes="32x32" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=32,h=32,fit=crop,f=png/ALpXb5J8LKfeaWNX/logo-YZ9nXvEj8KiMb60r.png">
@@ -1099,19 +1344,38 @@ __SCHEMA_JSON__
   <section class="relative pt-16 pb-12 overflow-hidden z-10 border-b border-white/10 bg-[#050814]/70">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30 inline-block mb-4">
-        <i class="fa-solid fa-terminal mr-1.5"></i> PRODUCTION MAINFRAME RUNBOOKS & ADVISORIES
+        <i class="fa-solid fa-terminal mr-1.5"></i> __COUNT__+ PRODUCTION MAINFRAME RUNBOOKS &amp; ADVISORIES
       </span>
       <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight mb-4">
-        Mainframe Systems & Modernization Knowledge Base
+        Mainframe Troubleshooting Runbooks &amp; Modernization Guides
       </h1>
       <p class="text-slate-300 text-base sm:text-lg max-w-3xl mx-auto font-light leading-relaxed mb-8">
-        Production-tested diagnostic runbooks for z/OS architects: Diagnosing S0C7/S0C4 ABENDs, DB2 -911 deadlocks, CICS ASRA exceptions, VSAM status codes, and Broadcom tool de-licensing.
+        Production-tested diagnostic runbooks for z/OS architects: Resolving S0C4/S0C7/S322/S806 ABENDs, DB2 SQLCODE -911/-904 (00C90088), CICS ASRA exceptions, VSAM status codes, and Broadcom CA-7/Endevor replacement.
       </p>
+
+      <!-- Most-Searched Production Fixes Strip (High-CTR Quick Links) -->
+      <div class="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-slate-900/70 border border-white/10 text-left">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-neon-emerald font-bold mb-2.5 flex items-center gap-2">
+          <i class="fa-solid fa-fire text-neon-amber"></i>
+          <span>Most-Searched z/OS Production Fixes</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <a href="/blog/soc4-protection-exception-linkage-pointer.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">S0C4 / 0C4 ABEND</a>
+          <a href="/blog/db2-sqlcode-911-904-resource-unavailable-deadlocks.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">DB2 -911 / -904 (00C90088)</a>
+          <a href="/blog/soc7-data-exception-cobol-packed-decimal.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">S0C7 / 0C7 COMP-3</a>
+          <a href="/blog/s322-s222-cpu-time-limit-batch-abends.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">S322 / S222 CPU Limit</a>
+          <a href="/blog/s806-load-module-not-found-steplib-debugging.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">S806 Module Not Found</a>
+          <a href="/blog/s0c1-operation-exception-cics-load.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">S0C1 Operation Exception</a>
+          <a href="/blog/automating-ca7-migration-to-stonebranch-controlm.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">Replace CA-7 Edition</a>
+          <a href="/blog/replacing-broadcom-endevor-with-git-zowe.html" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-neon-cyan hover:text-white transition">Endevor to Git</a>
+          <a href="/blog/which-company-can-help-with-mainframes-broadcom-tool-migration.html" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:text-white transition font-bold">Broadcom Migration Companies</a>
+        </div>
+      </div>
 
       <!-- Search Input -->
       <div class="max-w-xl mx-auto relative mb-6">
         <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input type="text" id="searchInput" oninput="searchPosts()" placeholder="Search error code (e.g. S0C7, -911, CA-7, VSAM 93)..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan font-mono text-sm transition">
+        <input type="text" id="searchInput" oninput="searchPosts()" placeholder="Search error code (e.g. S0C7, 00C90088, -911, CA-7, VSAM 93)..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan font-mono text-sm transition">
       </div>
 
       <!-- Categories Pills -->
@@ -1309,15 +1573,38 @@ def update_llms(articles):
     print(f"Updated llms.txt and llms-full.txt with all {len(articles)} articles.")
 
 def main():
-    raw_combined = ARTICLES + ADDITIONAL_ARTICLES
+    existing_dates = {}
+    posts_json_path = os.path.join(BLOG_DIR, "posts.json")
+    if os.path.exists(posts_json_path):
+        try:
+            with open(posts_json_path, 'r', encoding='utf-8') as f:
+                for p in json.load(f):
+                    if p.get('slug') and p.get('date'):
+                        existing_dates[p['slug']] = p['date']
+        except Exception:
+            pass
+
+    published_queued = []
+    for q in QUEUED_ARTICLES:
+        html_path = os.path.join(BLOG_DIR, f"{q['slug']}.html")
+        if q['slug'] in existing_dates or os.path.exists(html_path):
+            q_copy = dict(q)
+            q_copy['date'] = existing_dates.get(q['slug'], q.get('date', '2026-10-14'))
+            published_queued.append(q_copy)
+
+    raw_combined = published_queued + ARTICLES + ADDITIONAL_ARTICLES
     seen_slugs = set()
     all_unique_articles = []
 
     for a in raw_combined:
         if a['slug'] not in seen_slugs:
             seen_slugs.add(a['slug'])
-            all_unique_articles.append(a)
+            a_copy = dict(a)
+            if a_copy['slug'] in existing_dates:
+                a_copy['date'] = existing_dates[a_copy['slug']]
+            all_unique_articles.append(a_copy)
 
+    all_unique_articles.sort(key=lambda x: x.get('date', '2026-09-27'), reverse=True)
     print(f"Generating {len(all_unique_articles)} comprehensive mainframe blog articles with Multi-Entity Schema and Featured Snippet Boxes...")
 
     for a in all_unique_articles:
@@ -1342,7 +1629,7 @@ def main():
         "reading_time": a['reading_time'],
         "tldr": a['tldr']
     } for a in all_unique_articles]
-    with open(os.path.join(BLOG_DIR, "posts.json"), 'w', encoding='utf-8') as f:
+    with open(posts_json_path, 'w', encoding='utf-8') as f:
         json.dump(posts_meta, f, indent=2)
     print("Generated: blog/posts.json")
 

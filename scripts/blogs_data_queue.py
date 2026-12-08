@@ -964,3 +964,7 @@ Using StackMF's automated conversion parser:
     }
 ]
 
+from blogs_data_queue_part2 import QUEUED_ARTICLES_PART2
+QUEUED_ARTICLES.extend(QUEUED_ARTICLES_PART2)
+
+

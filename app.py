@@ -81,7 +81,8 @@ def send_lead_email(name, email_addr, company, service, message):
     except Exception as e:
         print(f"Failed to send email via Web3Forms: {e}")
 
-@app.before_request
+import gzip
+import io
 
 @app.before_request
 def enforce_canonical_domain():
@@ -94,6 +95,41 @@ def enforce_canonical_domain():
         if request.query_string:
             clean_path += '?' + request.query_string.decode('utf-8')
         return redirect(f"https://stackmf.com{clean_path}", code=301)
+
+@app.after_request
+def optimize_response(response):
+    """Applies gzip compression and smart cache headers for faster Core Web Vitals and crawl efficiency."""
+    if request.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    elif response.status_code == 200 and not response.headers.get('Cache-Control'):
+        if request.path in ('/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt'):
+            response.headers['Cache-Control'] = 'public, max-age=1800'
+        elif response.mimetype == 'text/html':
+            response.headers['Cache-Control'] = 'public, max-age=3600'
+
+    accept_encoding = request.headers.get('Accept-Encoding', '')
+    compressible = response.mimetype in (
+        'text/html', 'text/plain', 'application/xml', 'text/xml', 'application/json', 'text/css', 'application/javascript'
+    )
+    if (
+        compressible
+        and 'gzip' in accept_encoding.lower()
+        and not response.direct_passthrough
+        and 'Content-Encoding' not in response.headers
+        and 200 <= response.status_code < 300
+    ):
+        body = response.get_data()
+        if len(body) > 500:
+            buf = io.BytesIO()
+            with gzip.GzipFile(fileobj=buf, mode='wb', compresslevel=6) as gz:
+                gz.write(body)
+            compressed = buf.getvalue()
+            response.set_data(compressed)
+            response.headers['Content-Encoding'] = 'gzip'
+            response.headers['Content-Length'] = len(compressed)
+            vary = response.headers.get('Vary')
+            response.headers['Vary'] = f"{vary}, Accept-Encoding" if vary and 'Accept-Encoding' not in vary else 'Accept-Encoding'
+    return response
 
 import threading
 import urllib.request
@@ -186,6 +222,7 @@ def broadcom_replacement_redirect():
 @app.route('/broadcom-replacement.html')
 def broadcom_replacement():
     """Serves the dedicated Broadcom Mainframe Tool Migration & Replacement landing page."""
+    increment_hit()
     return send_from_directory('.', 'broadcom-replacement.html')
 
 @app.route('/google<token>.html')
@@ -199,9 +236,14 @@ def serve_txt(filename):
     return send_from_directory('.', f'{filename}.txt', mimetype='text/plain; charset=utf-8')
 
 @app.route('/blog')
+def blog_redirect():
+    """301 redirect /blog to canonical /blog/."""
+    return redirect('/blog/', code=301)
+
 @app.route('/blog/')
 def blog_index():
     """Serves the Mainframe Engineering Knowledge Base Index."""
+    increment_hit()
     return send_from_directory('blog', 'index.html')
 
 @app.route('/blog/resolving-abend-s0c7-data-exception-cobol.html')
@@ -213,10 +255,12 @@ def legacy_soc7_redirect():
 @app.route('/blog/<path:slug>')
 def blog_post(slug):
     """Serves individual blog articles, 301 redirecting extensionless requests to canonical .html URLs."""
-    if not slug.endswith('.html'):
+    if not slug.endswith('.html') and not slug.endswith('.json'):
         candidate = f"{slug}.html"
         if os.path.exists(os.path.join(os.path.dirname(__file__), 'blog', candidate)):
             return redirect(f"/blog/{candidate}", code=301)
+    if slug.endswith('.html'):
+        increment_hit()
     return send_from_directory('blog', slug)
 
 @app.route('/healthz')

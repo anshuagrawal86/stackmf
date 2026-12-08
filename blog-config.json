@@ -18,104 +18,566 @@
     {
       "slug": "zowe-cli-cics-newcopy-automation-pipeline",
       "category": "DevOps & Automation",
-      "tech": ["Zowe CLI", "CICS TS", "NEWCOPY", "PHASEIN", "CI/CD"],
+      "tech": [
+        "Zowe CLI",
+        "CICS TS",
+        "NEWCOPY",
+        "PHASEIN",
+        "CI/CD"
+      ],
       "title": "Automating CICS NEWCOPY and PHASEIN in Git CI/CD Pipelines with Zowe CLI"
     },
     {
       "slug": "ezt-virtual-files-imu-memory-optimization",
       "category": "Modernisation & Cloud",
-      "tech": ["Easytrieve", "IMU", "Virtual Files", "COBOL", "Memory Optimization"],
+      "tech": [
+        "Easytrieve",
+        "IMU",
+        "Virtual Files",
+        "COBOL",
+        "Memory Optimization"
+      ],
       "title": "Optimizing Easytrieve VIRTUAL File Translations in IMU: Minimizing Work Spool DASD"
     },
     {
       "slug": "vscode-zowe-jcl-formatting-validation-extension",
       "category": "DevOps & Automation",
-      "tech": ["VS Code", "Zowe", "JCL Linter", "Syntax Validation"],
+      "tech": [
+        "VS Code",
+        "Zowe",
+        "JCL Linter",
+        "Syntax Validation",
+        "DevOps"
+      ],
       "title": "Real-Time JCL Syntax Validation, Parameter Linting, and Formatting in VS Code"
     },
     {
       "slug": "idz-telemetry-metrics-developer-productivity-dashboard",
       "category": "DevOps & Automation",
-      "tech": ["IDz", "Developer Productivity", "Telemetry", "Code Metrics"],
+      "tech": [
+        "IDz",
+        "Developer Productivity",
+        "Telemetry",
+        "Code Metrics",
+        "DORA"
+      ],
       "title": "Measuring Mainframe Developer Velocity: Tracking IDz and Zowe Adoption Metrics"
     },
     {
       "slug": "db2-hash-access-vs-index-access-z16",
       "category": "DB2 SQL & Performance",
-      "tech": ["DB2 for z/OS", "Hash Access", "Index Access", "z16 Architecture"],
+      "tech": [
+        "DB2 for z/OS",
+        "Hash Access",
+        "Index Access",
+        "z16 Architecture",
+        "SQL Tuning"
+      ],
       "title": "DB2 for z/OS Access Paths: When to Leverage Hash Access vs Traditional Index Scans"
     },
     {
       "slug": "cics-liberty-java-spring-boot-zero-mlc",
       "category": "Modernisation & Cloud",
-      "tech": ["CICS TS", "Liberty JVM", "Spring Boot", "zIIP", "Zero MLC"],
+      "tech": [
+        "CICS TS",
+        "Liberty JVM",
+        "Spring Boot",
+        "zIIP",
+        "Zero MLC"
+      ],
       "title": "Running Java Spring Boot Microservices inside CICS Liberty on zIIP Engines at Zero MLC"
     },
     {
       "slug": "vsam-linear-datasets-lds-db2-internals",
       "category": "CICS & VSAM Architecture",
-      "tech": ["VSAM LDS", "DB2 Tablespaces", "Control Intervals", "IDCAMS"],
+      "tech": [
+        "VSAM LDS",
+        "DB2 Tablespaces",
+        "Control Intervals",
+        "IDCAMS",
+        "Storage"
+      ],
       "title": "Understanding VSAM Linear Data Sets (LDS): How DB2 and MQ Manage Physical Storage"
     },
     {
       "slug": "ims-fast-path-dedb-online-utility-tuning",
       "category": "CICS & VSAM Architecture",
-      "tech": ["IMS Fast Path", "DEDB", "High Speed Reorg", "OLR"],
+      "tech": [
+        "IMS Fast Path",
+        "DEDB",
+        "High Speed Reorg",
+        "OLR",
+        "Database Tuning"
+      ],
       "title": "Tuning IMS Fast Path DEDB High-Speed Reorganization (HSRE) for 24/7 Availability"
     },
     {
       "slug": "ca-7-virtual-resource-management-vrm-contention",
       "category": "DevOps & Automation",
-      "tech": ["CA-7", "VRM", "Workload Automation", "Enqueue Locks"],
+      "tech": [
+        "CA-7",
+        "VRM",
+        "Workload Automation",
+        "Enqueue Locks",
+        "Batch Tuning"
+      ],
       "title": "Troubleshooting CA-7 Virtual Resource Management (VRM) Enqueue Locks and Depths"
     },
     {
       "slug": "rexx-interactive-ispf-table-display-utilities",
       "category": "DevOps & Automation",
-      "tech": ["REXX", "ISPF Tables", "TBDISPL", "Panel Design"],
+      "tech": [
+        "REXX",
+        "ISPF Tables",
+        "TBDISPL",
+        "Panel Design",
+        "Automation"
+      ],
       "title": "Designing Interactive ISPF Table Displays (TBDISPL) using REXX for Operations Tooling"
     },
     {
       "slug": "endevor-processor-symbolic-override-troubleshooting",
       "category": "DevOps & Automation",
-      "tech": ["Broadcom Endevor", "Processors", "Symbolic Overrides", "SCL"],
+      "tech": [
+        "Broadcom Endevor",
+        "Processors",
+        "Symbolic Overrides",
+        "SCL",
+        "DevOps"
+      ],
       "title": "Resolving Endevor Processor Symbolic Override Mismatches during Emergency Bugfixes"
     },
     {
       "slug": "changeman-zmf-baseline-reverse-delta-recovery",
       "category": "DevOps & Automation",
-      "tech": ["ChangeMan ZMF", "Reverse Delta", "Baseline Recovery", "Audit Trail"],
+      "tech": [
+        "ChangeMan ZMF",
+        "Reverse Delta",
+        "Baseline Recovery",
+        "Audit Trail",
+        "CMN"
+      ],
       "title": "Recovering Corrupted Mainframe Modules using ChangeMan ZMF Reverse Delta Histories"
     },
     {
       "slug": "cics-threadsafe-open-transaction-environment-ote",
       "category": "CICS & VSAM Architecture",
-      "tech": ["CICS TS", "Threadsafe", "OTE", "TCB Switching"],
+      "tech": [
+        "CICS TS",
+        "Threadsafe",
+        "OTE",
+        "TCB Switching",
+        "QR TCB"
+      ],
       "title": "CICS Threadsafe Programming & OTE: Eliminating QR TCB Bottlenecks and Task Switching"
     },
     {
       "slug": "db2-bufferpool-tuning-getpage-hit-ratio",
       "category": "DB2 SQL & Performance",
-      "tech": ["DB2", "Buffer Pools", "Hit Ratio", "Getpage", "I/O Tuning"],
+      "tech": [
+        "DB2",
+        "Buffer Pools",
+        "Hit Ratio",
+        "Getpage",
+        "I/O Tuning"
+      ],
       "title": "Tuning DB2 Buffer Pools (BP0-BP49): Achieving 98%+ Hit Ratios and Reducing Sync Read I/O"
     },
     {
       "slug": "racf-digital-certificate-expiry-automation",
       "category": "DevOps & Automation",
-      "tech": ["RACF", "Digital Certificates", "Key Rings", "TLS/SSL"],
+      "tech": [
+        "RACF",
+        "Digital Certificates",
+        "Key Rings",
+        "z/OS Security",
+        "TLS/SSL"
+      ],
       "title": "Automating RACF Digital Certificate Renewal and Key Ring Bindings for z/OS HTTPS"
     },
     {
       "slug": "mq-channel-status-retrying-resolution",
       "category": "ABENDS & Diagnostics",
-      "tech": ["IBM MQ", "MQ for z/OS", "Channels", "RETRYING", "Heartbeat"],
+      "tech": [
+        "IBM MQ",
+        "MQ for z/OS",
+        "Channels",
+        "RETRYING",
+        "Heartbeat"
+      ],
       "title": "Diagnosing IBM MQ Channel State RETRYING and TCP/IP Heartbeat Timeouts on z/OS"
     },
     {
       "slug": "stonebranch-agent-deployment-zos-automation",
       "category": "Modernisation & Cloud",
-      "tech": ["Stonebranch", "UAC", "CA-7", "Workload Automation", "z/OS Agent"],
+      "tech": [
+        "Stonebranch",
+        "UAC",
+        "CA-7",
+        "Workload Automation",
+        "z/OS Agent"
+      ],
       "title": "Deploying Stonebranch Universal Automation Center Agents on z/OS to Replace CA-7"
+    },
+    {
+      "slug": "cobol-file-status-39-record-length-mismatch",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "COBOL",
+        "File Status 39",
+        "JCL",
+        "LRECL",
+        "RECFM"
+      ],
+      "title": "Fixing COBOL File Status 39: Dataset Attribute & Record Length Mismatches in JCL"
+    },
+    {
+      "slug": "db2-sqlcode-805-dbrm-package-not-found",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "SQLCODE -805",
+        "DBRM",
+        "Package",
+        "BIND"
+      ],
+      "title": "Resolving DB2 SQLCODE -805: DBRM / Package Not Found in Plan Collection"
+    },
+    {
+      "slug": "cics-aeip-aei0-invreq-pgmiderr-debugging",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "CICS",
+        "AEIP",
+        "AEI0",
+        "INVREQ",
+        "PGMIDERR"
+      ],
+      "title": "Debugging CICS AEIP (INVREQ) and AEI0 (PGMIDERR) ABENDs in Production Transactions"
+    },
+    {
+      "slug": "zowe-explorer-ssh-uss-unix-automation",
+      "category": "DevOps & Automation",
+      "tech": [
+        "Zowe",
+        "Zowe Explorer",
+        "USS",
+        "z/OS UNIX",
+        "VS Code"
+      ],
+      "title": "Automating z/OS UNIX (USS) Builds & Log Tailing with Zowe Explorer and Zowe CLI"
+    },
+    {
+      "slug": "ezt-report-exits-to-imu-cobol-conversion",
+      "category": "Modernisation & Cloud",
+      "tech": [
+        "Easytrieve",
+        "IMU",
+        "EZT to IMU",
+        "COBOL",
+        "Report Exits"
+      ],
+      "title": "Converting Easytrieve Report Exits (BEFORE-LINE, AFTER-BREAK) into Clean IMU COBOL"
+    },
+    {
+      "slug": "ims-db-pcb-status-codes-gb-ii-ge",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "IMS DB",
+        "DL/I",
+        "Status Code GB",
+        "Status Code GE",
+        "Status Code II"
+      ],
+      "title": "Troubleshooting IMS DB DL/I Status Codes GB, GE, and II in COBOL Batch & BMP Jobs"
+    },
+    {
+      "slug": "vsam-shareoptions-1-3-vs-2-3-vs-4-3-integrity",
+      "category": "CICS & VSAM Architecture",
+      "tech": [
+        "VSAM",
+        "SHAREOPTIONS",
+        "IDCAMS",
+        "Data Integrity",
+        "RLS"
+      ],
+      "title": "VSAM SHAREOPTIONS Explained: Choosing (1,3), (2,3), vs (4,3) Without Corrupting Indexes"
+    },
+    {
+      "slug": "db2-lock-timeout-00c9008e-troubleshooting",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "00C9008E",
+        "SQLCODE -911",
+        "Lock Timeout",
+        "IRLMRWT"
+      ],
+      "title": "Diagnosing DB2 Lock Timeouts (SQLCODE -911 / Reason 00C9008E) in High-Concurrency Workloads"
+    },
+    {
+      "slug": "vscode-zowe-cobol-copybook-resolution-lsp",
+      "category": "DevOps & Automation",
+      "tech": [
+        "VS Code",
+        "Zowe",
+        "COBOL",
+        "Copybooks",
+        "LSP"
+      ],
+      "title": "Configuring VS Code Zowe COBOL Language Server for Automated Dataset Copybook Resolution"
+    },
+    {
+      "slug": "idz-zunit-automated-cobol-unit-testing",
+      "category": "DevOps & Automation",
+      "tech": [
+        "IDz",
+        "ZUnit",
+        "COBOL",
+        "Unit Testing",
+        "Stubbing"
+      ],
+      "title": "Building Automated COBOL Unit Tests with IBM ZUnit (IDz) & CICS/DB2 Stubbing"
+    },
+    {
+      "slug": "rexx-execio-stem-performance-tuning",
+      "category": "DevOps & Automation",
+      "tech": [
+        "REXX",
+        "EXECIO",
+        "STEM",
+        "Performance Tuning",
+        "TSO"
+      ],
+      "title": "High-Speed z/OS Dataset Parsing in REXX: Tuning EXECIO Stem Buffers and Memory"
+    },
+    {
+      "slug": "cobol-s0cb-division-by-zero-diagnostics",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "COBOL",
+        "S0CB",
+        "0CB",
+        "Decimal Divide",
+        "COMP-3"
+      ],
+      "title": "Resolving ABEND S0CB (Decimal Divide Exception) in COBOL Financial Calculations"
+    },
+    {
+      "slug": "ca7-arf-automated-recovery-facility-setup",
+      "category": "DevOps & Automation",
+      "tech": [
+        "CA-7",
+        "ARF",
+        "Automated Recovery",
+        "Batch",
+        "Stonebranch"
+      ],
+      "title": "Configuring CA-7 Automated Recovery Facility (ARF) vs. Modern Self-Healing Schedulers"
+    },
+    {
+      "slug": "cics-tsq-tdq-queue-architecture-tuning",
+      "category": "CICS & VSAM Architecture",
+      "tech": [
+        "CICS",
+        "TSQ",
+        "TDQ",
+        "DFHTEMP",
+        "Auxiliary Storage"
+      ],
+      "title": "CICS Temporary Storage (TSQ) vs. Transient Data (TDQ): Preventing Auxiliary Storage Exhaustion"
+    },
+    {
+      "slug": "db2-sqlcode-811-singleton-select-error",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "SQLCODE -811",
+        "SELECT INTO",
+        "COBOL",
+        "Cursors"
+      ],
+      "title": "Fixing DB2 SQLCODE -811: Embedded SELECT INTO Returning Multiple Rows in COBOL"
+    },
+    {
+      "slug": "s213-s913-dataset-open-security-abends",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "S213",
+        "S913",
+        "IEC143I",
+        "IEC150I",
+        "RACF"
+      ],
+      "title": "Diagnosing ABEND S213 (Dataset Not Found on Volume) & S913 (RACF Authorization Failure)"
+    },
+    {
+      "slug": "db2-rid-pool-failures-list-prefetch-tuning",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "RID Pool",
+        "List Prefetch",
+        "MAXRBLK",
+        "SQL Tuning"
+      ],
+      "title": "Fixing DB2 RID Pool Failures (DSNB409I / List Prefetch Fallback) in Complex Queries"
+    },
+    {
+      "slug": "zowe-cli-db2-plugin-devops-automation",
+      "category": "DevOps & Automation",
+      "tech": [
+        "Zowe CLI",
+        "DB2",
+        "CI/CD",
+        "DevOps",
+        "Automation"
+      ],
+      "title": "Automating DB2 for z/OS Schema Checks & SQL Queries in CI/CD with Zowe CLI DB2 Plugin"
+    },
+    {
+      "slug": "ims-dc-mfs-to-modern-rest-api-modernization",
+      "category": "Modernisation & Cloud",
+      "tech": [
+        "IMS DC",
+        "IMS TM",
+        "MFS",
+        "COBOL",
+        "REST API"
+      ],
+      "title": "Modernizing IMS DC Message Format Service (MFS) Screens to REST & React Without Rewriting COBOL"
+    },
+    {
+      "slug": "cobol-s0c6-specification-exception-diagnostics",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "COBOL",
+        "S0C6",
+        "0C6",
+        "Specification Exception",
+        "Assembler"
+      ],
+      "title": "Debugging ABEND S0C6 (Specification Exception) in COBOL & Assembler Subroutines"
+    },
+    {
+      "slug": "db2-histogram-statistics-skewed-data-tuning",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "RUNSTATS",
+        "HISTOGRAM",
+        "FREQVAL",
+        "Data Skew"
+      ],
+      "title": "Fixing Skewed Data Query Plans in DB2 for z/OS Using RUNSTATS HISTOGRAM & FREQVAL"
+    },
+    {
+      "slug": "endevor-quick-edit-vs-batch-scl-promotions",
+      "category": "DevOps & Automation",
+      "tech": [
+        "Broadcom Endevor",
+        "SCL",
+        "Quick Edit",
+        "Packages",
+        "Git Migration"
+      ],
+      "title": "Endevor Promotion Bottlenecks: Batch SCL Packages vs. Quick Edit & Git Workflow Migration"
+    },
+    {
+      "slug": "cics-json-web-services-pipeline-tuning",
+      "category": "Modernisation & Cloud",
+      "tech": [
+        "CICS",
+        "JSON",
+        "REST API",
+        "DFHPI0401",
+        "PIPELINE"
+      ],
+      "title": "Troubleshooting CICS JSON Web Services Pipelines: DFHPI0401 & Codepage Translation Errors"
+    },
+    {
+      "slug": "cobol-file-status-46-47-read-past-eof",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "COBOL",
+        "File Status 46",
+        "File Status 47",
+        "READ",
+        "EOF"
+      ],
+      "title": "Fixing COBOL File Status 46 & 47: Sequential READ Past EOF and Closed-File Operations"
+    },
+    {
+      "slug": "db2-sqlcode-180-181-invalid-date-timestamp",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "SQLCODE -180",
+        "SQLCODE -181",
+        "DATE",
+        "TIMESTAMP"
+      ],
+      "title": "Resolving DB2 SQLCODE -180 & -181: Invalid Date, Time, and Timestamp Strings in COBOL"
+    },
+    {
+      "slug": "telon-to-cobol-cics-modernization-strategy",
+      "category": "Modernisation & Cloud",
+      "tech": [
+        "Telon",
+        "COBOL",
+        "CICS",
+        "BMS",
+        "Modernisation"
+      ],
+      "title": "Decommissioning Broadcom Telon: Converting Telon TDF Screens & Batch Drivers to Native COBOL/CICS"
+    },
+    {
+      "slug": "changeman-zmf-audit-return-codes-troubleshooting",
+      "category": "DevOps & Automation",
+      "tech": [
+        "ChangeMan ZMF",
+        "CMN",
+        "Audit",
+        "Return Code 12",
+        "Promotion"
+      ],
+      "title": "Resolving Rocket ChangeMan ZMF Audit Return Codes (RC=04, RC=08, RC=12) Before Freeze"
+    },
+    {
+      "slug": "ezt-db2-sql-cursors-to-imu-migration",
+      "category": "Modernisation & Cloud",
+      "tech": [
+        "Easytrieve",
+        "IMU",
+        "EZT to IMU",
+        "DB2",
+        "SQL Cursors"
+      ],
+      "title": "Migrating Easytrieve Embedded DB2 SQL Cursors (SQL SELECT / FETCH) to IBM IMU"
+    },
+    {
+      "slug": "db2-query-parallelism-degree-any-cpu-tuning",
+      "category": "DB2 SQL & Performance",
+      "tech": [
+        "DB2",
+        "Query Parallelism",
+        "DEGREE ANY",
+        "zIIP",
+        "Batch Window"
+      ],
+      "title": "Harnessing DB2 Query Parallelism (DEGREE = ANY) on zIIP Engines to Accelerate Batch Windows"
+    },
+    {
+      "slug": "cobol-u4083-le-abend-traceback-corruption",
+      "category": "ABENDS & Diagnostics",
+      "tech": [
+        "U4083",
+        "Language Environment",
+        "CEEDUMP",
+        "Save Area",
+        "COBOL"
+      ],
+      "title": "Diagnosing LE ABEND U4083 (CEE3250C / Corrupted Call Chain or Save Area Overwrite)"
     }
   ]
 }
