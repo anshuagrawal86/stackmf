@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cics-aeip-aei0-invreq-pgmiderr-debugging",
+    "title": "Debugging CICS AEIP (INVREQ) and AEI0 (PGMIDERR) ABENDs in Production Transactions",
+    "date": "2026-12-09",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "CICS",
+      "AEIP",
+      "AEI0",
+      "INVREQ",
+      "PGMIDERR",
+      "HANDLE CONDITION",
+      "RESP"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "CICS transaction abends AEIP (INVREQ) and AEI0 (PGMIDERR) crash online screens when programs issue invalid API requests or link to disabled/missing programs. Learn how to read EIBFN/EIBRCODE and switch to defensive RESP handling."
+  },
+  {
     "slug": "db2-sqlcode-805-dbrm-package-not-found",
     "title": "Resolving DB2 SQLCODE -805: DBRM / Package Not Found in Plan Collection",
     "date": "2026-12-08",
