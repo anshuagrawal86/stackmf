@@ -1,5 +1,22 @@
 [
   {
+    "slug": "zowe-explorer-ssh-uss-unix-automation",
+    "title": "Automating z/OS UNIX (USS) Builds & Log Tailing with Zowe Explorer and Zowe CLI",
+    "date": "2026-12-10",
+    "category": "DevOps & Automation",
+    "tags": [
+      "Zowe",
+      "Zowe Explorer",
+      "USS",
+      "z/OS UNIX",
+      "VS Code",
+      "SSH",
+      "DevOps"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Modern z/OS workflows for Node.js, Java Liberty, Zowe servers, and IBM DBB live inside z/OS UNIX System Services (USS). Learn how to configure Zowe Explorer USS trees, stream live OMVS logs in VS Code, and automate permissions via Zowe CLI."
+  },
+  {
     "slug": "cics-aeip-aei0-invreq-pgmiderr-debugging",
     "title": "Debugging CICS AEIP (INVREQ) and AEI0 (PGMIDERR) ABENDs in Production Transactions",
     "date": "2026-12-09",
