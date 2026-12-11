@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-10
+# Generated: 2026-12-11
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (100 Runbooks)
+## Production Mainframe Troubleshooting Index (101 Runbooks)
+- [Converting Easytrieve Report Exits (BEFORE-LINE, AFTER-BREAK) into Clean IMU COBOL](https://stackmf.com/blog/ezt-report-exits-to-imu-cobol-conversion.html): Complex Easytrieve control-break reports rely on implicit BEFORE-LINE, AFTER-BREAK, and ENDPAGE exits that often fail translation or produce misaligned totals in IBM Migration Utility (IMU). Learn how to refactor report exits cleanly for zero-variance reconciliation.
 - [Automating z/OS UNIX (USS) Builds & Log Tailing with Zowe Explorer and Zowe CLI](https://stackmf.com/blog/zowe-explorer-ssh-uss-unix-automation.html): Modern z/OS workflows for Node.js, Java Liberty, Zowe servers, and IBM DBB live inside z/OS UNIX System Services (USS). Learn how to configure Zowe Explorer USS trees, stream live OMVS logs in VS Code, and automate permissions via Zowe CLI.
 - [Debugging CICS AEIP (INVREQ) and AEI0 (PGMIDERR) ABENDs in Production Transactions](https://stackmf.com/blog/cics-aeip-aei0-invreq-pgmiderr-debugging.html): CICS transaction abends AEIP (INVREQ) and AEI0 (PGMIDERR) crash online screens when programs issue invalid API requests or link to disabled/missing programs. Learn how to read EIBFN/EIBRCODE and switch to defensive RESP handling.
 - [Resolving DB2 SQLCODE -805: DBRM / Package Not Found in Plan Collection Fix](https://stackmf.com/blog/db2-sqlcode-805-dbrm-package-not-found.html): DB2 SQLCODE -805 indicates that the consistency token or package name of an executing COBOL module cannot be found in the bound plan's PKLIST. Learn how to inspect SYSIBM.SYSPACKAGE, fix PKLIST collections, and align compile/bind pipelines.

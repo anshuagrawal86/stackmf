@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ezt-report-exits-to-imu-cobol-conversion",
+    "title": "Converting Easytrieve Report Exits (BEFORE-LINE, AFTER-BREAK) into Clean IMU COBOL",
+    "date": "2026-12-11",
+    "category": "Modernisation & Cloud",
+    "tags": [
+      "Easytrieve",
+      "IMU",
+      "EZT to IMU",
+      "COBOL",
+      "Report Exits",
+      "Modernisation"
+    ],
+    "reading_time": "10 min read",
+    "tldr": "Complex Easytrieve control-break reports rely on implicit BEFORE-LINE, AFTER-BREAK, and ENDPAGE exits that often fail translation or produce misaligned totals in IBM Migration Utility (IMU). Learn how to refactor report exits cleanly for zero-variance reconciliation."
+  },
+  {
     "slug": "zowe-explorer-ssh-uss-unix-automation",
     "title": "Automating z/OS UNIX (USS) Builds & Log Tailing with Zowe Explorer and Zowe CLI",
     "date": "2026-12-10",
