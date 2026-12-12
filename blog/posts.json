@@ -1,5 +1,22 @@
 [
   {
+    "slug": "ims-db-pcb-status-codes-gb-ii-ge",
+    "title": "Troubleshooting IMS DB DL/I Status Codes GB, GE, and II in COBOL Batch & BMP Jobs",
+    "date": "2026-12-12",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "IMS DB",
+      "DL/I",
+      "Status Code GB",
+      "Status Code GE",
+      "Status Code II",
+      "COBOL",
+      "BMP"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "IMS DL/I calls never throw SQLCODEs\u2014instead, they return two-character PCB status codes like GB (End of Database), GE (Segment Not Found), and II (Duplicate Segment). Learn how to diagnose SSA qualification bugs and handle PCB status loops properly."
+  },
+  {
     "slug": "ezt-report-exits-to-imu-cobol-conversion",
     "title": "Converting Easytrieve Report Exits (BEFORE-LINE, AFTER-BREAK) into Clean IMU COBOL",
     "date": "2026-12-11",
