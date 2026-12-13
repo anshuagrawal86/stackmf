@@ -1,5 +1,22 @@
 [
   {
+    "slug": "vsam-shareoptions-1-3-vs-2-3-vs-4-3-integrity",
+    "title": "VSAM SHAREOPTIONS Explained: Choosing (1,3), (2,3), vs (4,3) Without Corrupting Indexes",
+    "date": "2026-12-13",
+    "category": "CICS & VSAM Architecture",
+    "tags": [
+      "VSAM",
+      "SHAREOPTIONS",
+      "IDCAMS",
+      "Data Integrity",
+      "RLS",
+      "CICS",
+      "Batch"
+    ],
+    "reading_time": "10 min read",
+    "tldr": "Incorrect VSAM SHAREOPTIONS cause silent read anomalies, broken KSDS index pointers, and File Status 93 lockouts across z/OS LPARs. Understand the exact cross-region and cross-system rules for SHAREOPTIONS (1,3), (2,3), and (4,3) vs. VSAM RLS."
+  },
+  {
     "slug": "ims-db-pcb-status-codes-gb-ii-ge",
     "title": "Troubleshooting IMS DB DL/I Status Codes GB, GE, and II in COBOL Batch & BMP Jobs",
     "date": "2026-12-12",
