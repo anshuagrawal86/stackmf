@@ -1,5 +1,22 @@
 [
   {
+    "slug": "db2-lock-timeout-00c9008e-troubleshooting",
+    "title": "Diagnosing DB2 Lock Timeouts (SQLCODE -911 / Reason 00C9008E) in High-Concurrency Workloads",
+    "date": "2026-12-15",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "00C9008E",
+      "SQLCODE -911",
+      "Lock Timeout",
+      "IRLMRWT",
+      "LOCKSIZE",
+      "Performance"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Unlike deadlocks (00C90088), DB2 lock timeout reason 00C9008E occurs when a transaction waits longer than IRLMRWT for a lock held by an uncommitted batch job or long-running thread. Learn how to read DSNT376I logs and eliminate lock contention."
+  },
+  {
     "slug": "vsam-shareoptions-1-3-vs-2-3-vs-4-3-integrity",
     "title": "VSAM SHAREOPTIONS Explained: Choosing (1,3), (2,3), vs (4,3) Without Corrupting Indexes",
     "date": "2026-12-13",
