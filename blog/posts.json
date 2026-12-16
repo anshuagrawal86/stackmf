@@ -1,5 +1,22 @@
 [
   {
+    "slug": "idz-zunit-automated-cobol-unit-testing",
+    "title": "Building Automated COBOL Unit Tests with IBM ZUnit (IDz) & CICS/DB2 Stubbing",
+    "date": "2026-12-16",
+    "category": "DevOps & Automation",
+    "tags": [
+      "IDz",
+      "ZUnit",
+      "COBOL",
+      "Unit Testing",
+      "Stubbing",
+      "CI/CD",
+      "DevOps"
+    ],
+    "reading_time": "10 min read",
+    "tldr": "Waiting for full batch JCL regression cycles slows COBOL modernization to a crawl. Learn how IBM Developer for z/OS (IDz) ZUnit records live CICS/DB2/QSAM interactions, stubs dependencies automatically, and runs automated sub-second COBOL tests in CI pipelines."
+  },
+  {
     "slug": "vscode-zowe-cobol-copybook-resolution-lsp",
     "title": "Configuring VS Code Zowe COBOL Language Server for Automated Dataset Copybook Resolution",
     "date": "2026-12-16",
