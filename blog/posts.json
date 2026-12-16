@@ -1,5 +1,22 @@
 [
   {
+    "slug": "vscode-zowe-cobol-copybook-resolution-lsp",
+    "title": "Configuring VS Code Zowe COBOL Language Server for Automated Dataset Copybook Resolution",
+    "date": "2026-12-16",
+    "category": "DevOps & Automation",
+    "tags": [
+      "VS Code",
+      "Zowe",
+      "COBOL",
+      "Copybooks",
+      "LSP",
+      "Broadcom Code4z",
+      "IBM Z Open Editor"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Editing COBOL in VS Code shows hundreds of false syntax errors when COPY members reside in mainframe PDS libraries or nested Git folders. Learn how to configure Zowe Explorer profiles with IBM Z Open Editor and Code4z to auto-download and resolve copybooks cleanly."
+  },
+  {
     "slug": "db2-lock-timeout-00c9008e-troubleshooting",
     "title": "Diagnosing DB2 Lock Timeouts (SQLCODE -911 / Reason 00C9008E) in High-Concurrency Workloads",
     "date": "2026-12-15",
