@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-16
+# Generated: 2026-12-17
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (106 Runbooks)
+## Production Mainframe Troubleshooting Index (107 Runbooks)
+- [High-Speed z/OS Dataset Parsing in REXX: Tuning EXECIO Stem Buffers and Memory](https://stackmf.com/blog/rexx-execio-stem-performance-tuning.html): Reading millions of lines one record at a time with EXECIO 1 DISKR cripples TSO/batch REXX execution times. Learn how to optimize bulk stem arrays, batch-chunk large datasets, and prevent TSO region exhaustion (S878/IRX0005I).
 - [Building Automated COBOL Unit Tests with IBM ZUnit (IDz) & CICS/DB2 Stubbing](https://stackmf.com/blog/idz-zunit-automated-cobol-unit-testing.html): Waiting for full batch JCL regression cycles slows COBOL modernization to a crawl. Learn how IBM Developer for z/OS (IDz) ZUnit records live CICS/DB2/QSAM interactions, stubs dependencies automatically, and runs automated sub-second COBOL tests in CI pipelines.
 - [Configuring VS Code Zowe COBOL Language Server for Automated Dataset Copybook Resolution](https://stackmf.com/blog/vscode-zowe-cobol-copybook-resolution-lsp.html): Editing COBOL in VS Code shows hundreds of false syntax errors when COPY members reside in mainframe PDS libraries or nested Git folders. Learn how to configure Zowe Explorer profiles with IBM Z Open Editor and Code4z to auto-download and resolve copybooks cleanly.
 - [Diagnosing DB2 Lock Timeouts (SQLCODE -911 / Reason 00C9008E) in High-Concurrency Workloads Fix](https://stackmf.com/blog/db2-lock-timeout-00c9008e-troubleshooting.html): Unlike deadlocks (00C90088), DB2 lock timeout reason 00C9008E occurs when a transaction waits longer than IRLMRWT for a lock held by an uncommitted batch job or long-running thread. Learn how to read DSNT376I logs and eliminate lock contention.

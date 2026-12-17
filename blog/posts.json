@@ -1,5 +1,21 @@
 [
   {
+    "slug": "rexx-execio-stem-performance-tuning",
+    "title": "High-Speed z/OS Dataset Parsing in REXX: Tuning EXECIO Stem Buffers and Memory",
+    "date": "2026-12-17",
+    "category": "DevOps & Automation",
+    "tags": [
+      "REXX",
+      "EXECIO",
+      "STEM",
+      "Performance Tuning",
+      "TSO",
+      "Memory"
+    ],
+    "reading_time": "8 min read",
+    "tldr": "Reading millions of lines one record at a time with EXECIO 1 DISKR cripples TSO/batch REXX execution times. Learn how to optimize bulk stem arrays, batch-chunk large datasets, and prevent TSO region exhaustion (S878/IRX0005I)."
+  },
+  {
     "slug": "idz-zunit-automated-cobol-unit-testing",
     "title": "Building Automated COBOL Unit Tests with IBM ZUnit (IDz) & CICS/DB2 Stubbing",
     "date": "2026-12-16",
