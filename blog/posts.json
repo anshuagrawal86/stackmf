@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cobol-s0cb-division-by-zero-diagnostics",
+    "title": "Resolving ABEND S0CB (Decimal Divide Exception) in COBOL Financial Calculations",
+    "date": "2026-12-18",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "COBOL",
+      "S0CB",
+      "0CB",
+      "Decimal Divide",
+      "COMP-3",
+      "ON SIZE ERROR",
+      "ABEND"
+    ],
+    "reading_time": "8 min read",
+    "tldr": "ABEND S0CB (0CB) occurs when a COBOL DIVIDE or COMPUTE statement attempts packed-decimal division by zero or produces a quotient exceeding the target field width. Learn how to fix S0CB using zero guards and ON SIZE ERROR blocks."
+  },
+  {
     "slug": "rexx-execio-stem-performance-tuning",
     "title": "High-Speed z/OS Dataset Parsing in REXX: Tuning EXECIO Stem Buffers and Memory",
     "date": "2026-12-17",
