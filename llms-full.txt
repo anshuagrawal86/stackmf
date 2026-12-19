@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-18
+# Generated: 2026-12-19
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (108 Runbooks)
+## Production Mainframe Troubleshooting Index (109 Runbooks)
+- [Configuring CA-7 Automated Recovery Facility (ARF) vs. Modern Self-Healing Schedulers](https://stackmf.com/blog/ca7-arf-automated-recovery-facility-setup.html): CA-7 ARF (Automated Recovery Facility) automates batch restarts for S322/SB37/JCL abends without paging on-call operators at 3 AM. Learn how ARF rules work in CA-7 and how to modernize self-healing workflows during Stonebranch or Control-M migrations.
 - [Resolving ABEND S0CB (Decimal Divide Exception) in COBOL Financial Calculations Fix](https://stackmf.com/blog/cobol-s0cb-division-by-zero-diagnostics.html): ABEND S0CB (0CB) occurs when a COBOL DIVIDE or COMPUTE statement attempts packed-decimal division by zero or produces a quotient exceeding the target field width. Learn how to fix S0CB using zero guards and ON SIZE ERROR blocks.
 - [High-Speed z/OS Dataset Parsing in REXX: Tuning EXECIO Stem Buffers and Memory](https://stackmf.com/blog/rexx-execio-stem-performance-tuning.html): Reading millions of lines one record at a time with EXECIO 1 DISKR cripples TSO/batch REXX execution times. Learn how to optimize bulk stem arrays, batch-chunk large datasets, and prevent TSO region exhaustion (S878/IRX0005I).
 - [Building Automated COBOL Unit Tests with IBM ZUnit (IDz) & CICS/DB2 Stubbing](https://stackmf.com/blog/idz-zunit-automated-cobol-unit-testing.html): Waiting for full batch JCL regression cycles slows COBOL modernization to a crawl. Learn how IBM Developer for z/OS (IDz) ZUnit records live CICS/DB2/QSAM interactions, stubs dependencies automatically, and runs automated sub-second COBOL tests in CI pipelines.

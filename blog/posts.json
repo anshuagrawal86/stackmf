@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ca7-arf-automated-recovery-facility-setup",
+    "title": "Configuring CA-7 Automated Recovery Facility (ARF) vs. Modern Self-Healing Schedulers",
+    "date": "2026-12-19",
+    "category": "DevOps & Automation",
+    "tags": [
+      "CA-7",
+      "ARF",
+      "Automated Recovery",
+      "Batch",
+      "Stonebranch",
+      "Broadcom Replacement"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "CA-7 ARF (Automated Recovery Facility) automates batch restarts for S322/SB37/JCL abends without paging on-call operators at 3 AM. Learn how ARF rules work in CA-7 and how to modernize self-healing workflows during Stonebranch or Control-M migrations."
+  },
+  {
     "slug": "cobol-s0cb-division-by-zero-diagnostics",
     "title": "Resolving ABEND S0CB (Decimal Divide Exception) in COBOL Financial Calculations",
     "date": "2026-12-18",
