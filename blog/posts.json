@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cics-tsq-tdq-queue-architecture-tuning",
+    "title": "CICS Temporary Storage (TSQ) vs. Transient Data (TDQ): Preventing Auxiliary Storage Exhaustion",
+    "date": "2026-12-20",
+    "category": "CICS & VSAM Architecture",
+    "tags": [
+      "CICS",
+      "TSQ",
+      "TDQ",
+      "DFHTEMP",
+      "Auxiliary Storage",
+      "NOSPACE",
+      "Performance"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Orphaned CICS Temporary Storage Queues (TSQs) silently fill DFHTEMP auxiliary storage or Main Storage pools, triggering NOSPACE abends across the entire CICS region. Learn TSQ vs. TDQ design rules, expiry cleanups, and why Channels/Containers are the modern replacement."
+  },
+  {
     "slug": "ca7-arf-automated-recovery-facility-setup",
     "title": "Configuring CA-7 Automated Recovery Facility (ARF) vs. Modern Self-Healing Schedulers",
     "date": "2026-12-19",
