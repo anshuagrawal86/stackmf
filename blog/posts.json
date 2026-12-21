@@ -1,5 +1,21 @@
 [
   {
+    "slug": "db2-sqlcode-811-singleton-select-error",
+    "title": "Fixing DB2 SQLCODE -811: Embedded SELECT INTO Returning Multiple Rows in COBOL",
+    "date": "2026-12-21",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "SQLCODE -811",
+      "SELECT INTO",
+      "COBOL",
+      "Cursors",
+      "Duplicate Rows"
+    ],
+    "reading_time": "8 min read",
+    "tldr": "DB2 SQLCODE -811 occurs when an embedded COBOL SELECT INTO query unexpectedly returns more than one row. Learn why un-indexed or non-unique predicates trigger -811 and how to resolve it using Cursors, FETCH FIRST 1 ROW ONLY, or unique constraints."
+  },
+  {
     "slug": "cics-tsq-tdq-queue-architecture-tuning",
     "title": "CICS Temporary Storage (TSQ) vs. Transient Data (TDQ): Preventing Auxiliary Storage Exhaustion",
     "date": "2026-12-20",
