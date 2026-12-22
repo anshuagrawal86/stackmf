@@ -1,5 +1,23 @@
 [
   {
+    "slug": "s213-s913-dataset-open-security-abends",
+    "title": "Diagnosing ABEND S213 (Dataset Not Found on Volume) & S913 (RACF Authorization Failure)",
+    "date": "2026-12-22",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "S213",
+      "S913",
+      "IEC143I",
+      "IEC150I",
+      "RACF",
+      "ICH408I",
+      "JCL",
+      "ABEND"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "ABEND S213 and S913 both crash batch jobs at dataset OPEN time, but have completely different causes: S213 means a missing VTOC entry or wrong VOLSER, while S913 means a RACF/ACF2/Top Secret security denial. Learn how to inspect IEC143I and ICH408I messages."
+  },
+  {
     "slug": "db2-sqlcode-811-singleton-select-error",
     "title": "Fixing DB2 SQLCODE -811: Embedded SELECT INTO Returning Multiple Rows in COBOL",
     "date": "2026-12-21",
