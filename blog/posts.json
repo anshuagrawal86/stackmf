@@ -1,5 +1,21 @@
 [
   {
+    "slug": "db2-rid-pool-failures-list-prefetch-tuning",
+    "title": "Fixing DB2 RID Pool Failures (DSNB409I / List Prefetch Fallback) in Complex Queries",
+    "date": "2026-12-23",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "RID Pool",
+      "List Prefetch",
+      "MAXRBLK",
+      "SQL Tuning",
+      "Performance"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "When DB2 List Prefetch or Hybrid Joins exhaust the RID Pool (MAXRBLK), DB2 silently falls back to sluggish tablespace scans, multiplying query CPU by 20x. Learn how to monitor IFCID 125/RID failures and size MAXRBLK cleanly."
+  },
+  {
     "slug": "s213-s913-dataset-open-security-abends",
     "title": "Diagnosing ABEND S213 (Dataset Not Found on Volume) & S913 (RACF Authorization Failure)",
     "date": "2026-12-22",

@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-22
+# Generated: 2026-12-23
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (112 Runbooks)
+## Production Mainframe Troubleshooting Index (113 Runbooks)
+- [Fixing DB2 RID Pool Failures (DSNB409I / List Prefetch Fallback) in Complex Queries](https://stackmf.com/blog/db2-rid-pool-failures-list-prefetch-tuning.html): When DB2 List Prefetch or Hybrid Joins exhaust the RID Pool (MAXRBLK), DB2 silently falls back to sluggish tablespace scans, multiplying query CPU by 20x. Learn how to monitor IFCID 125/RID failures and size MAXRBLK cleanly.
 - [Diagnosing ABEND S213 (Dataset Not Found on Volume) & S913 (RACF Authorization Failure) Fix](https://stackmf.com/blog/s213-s913-dataset-open-security-abends.html): ABEND S213 and S913 both crash batch jobs at dataset OPEN time, but have completely different causes: S213 means a missing VTOC entry or wrong VOLSER, while S913 means a RACF/ACF2/Top Secret security denial. Learn how to inspect IEC143I and ICH408I messages.
 - [Fixing DB2 SQLCODE -811: Embedded SELECT INTO Returning Multiple Rows in COBOL Fix](https://stackmf.com/blog/db2-sqlcode-811-singleton-select-error.html): DB2 SQLCODE -811 occurs when an embedded COBOL SELECT INTO query unexpectedly returns more than one row. Learn why un-indexed or non-unique predicates trigger -811 and how to resolve it using Cursors, FETCH FIRST 1 ROW ONLY, or unique constraints.
 - [CICS Temporary Storage (TSQ) vs. Transient Data (TDQ): Preventing Auxiliary Storage Exhaustion](https://stackmf.com/blog/cics-tsq-tdq-queue-architecture-tuning.html): Orphaned CICS Temporary Storage Queues (TSQs) silently fill DFHTEMP auxiliary storage or Main Storage pools, triggering NOSPACE abends across the entire CICS region. Learn TSQ vs. TDQ design rules, expiry cleanups, and why Channels/Containers are the modern replacement.
