@@ -1,5 +1,22 @@
 [
   {
+    "slug": "zowe-cli-db2-plugin-devops-automation",
+    "title": "Automating DB2 for z/OS Schema Checks & SQL Queries in CI/CD with Zowe CLI DB2 Plugin",
+    "date": "2026-12-24",
+    "category": "DevOps & Automation",
+    "tags": [
+      "Zowe CLI",
+      "DB2",
+      "CI/CD",
+      "DevOps",
+      "Automation",
+      "SQL",
+      "GitHub Actions"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Manual SPUFI/QMF validation slows mainframe database deployments. Learn how to install and configure @zowe/db2-for-zowe-cli to run automated DDL verification, BIND status checks, and catalog queries directly inside CI/CD pipelines."
+  },
+  {
     "slug": "db2-rid-pool-failures-list-prefetch-tuning",
     "title": "Fixing DB2 RID Pool Failures (DSNB409I / List Prefetch Fallback) in Complex Queries",
     "date": "2026-12-23",
