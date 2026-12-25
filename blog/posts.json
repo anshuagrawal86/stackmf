@@ -1,5 +1,22 @@
 [
   {
+    "slug": "ims-dc-mfs-to-modern-rest-api-modernization",
+    "title": "Modernizing IMS DC Message Format Service (MFS) Screens to REST & React Without Rewriting COBOL",
+    "date": "2026-12-25",
+    "category": "Modernisation & Cloud",
+    "tags": [
+      "IMS DC",
+      "IMS TM",
+      "MFS",
+      "COBOL",
+      "REST API",
+      "React",
+      "Modernisation"
+    ],
+    "reading_time": "11 min read",
+    "tldr": "Thousands of mission-critical banking and insurance workflows still run behind 3270 IMS DC MFS screens. Learn how to bypass MFS terminal formatting cleanly using IMS Connect REST APIs and Zowe to power React/TypeScript web UIs without rewriting backend COBOL MPPs."
+  },
+  {
     "slug": "zowe-cli-db2-plugin-devops-automation",
     "title": "Automating DB2 for z/OS Schema Checks & SQL Queries in CI/CD with Zowe CLI DB2 Plugin",
     "date": "2026-12-24",
