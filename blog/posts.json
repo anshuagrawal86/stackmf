@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cobol-s0c6-specification-exception-diagnostics",
+    "title": "Debugging ABEND S0C6 (Specification Exception) in COBOL & Assembler Subroutines",
+    "date": "2026-12-26",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "COBOL",
+      "S0C6",
+      "0C6",
+      "Specification Exception",
+      "Assembler",
+      "Alignment",
+      "ABEND"
+    ],
+    "reading_time": "8 min read",
+    "tldr": "ABEND S0C6 triggers when a CPU instruction encounters invalid boundary alignment, an odd register specification, or corrupted CALL parameters passed between COBOL and Assembler. Learn how to trace the PSW and resolve alignment mismatches."
+  },
+  {
     "slug": "ims-dc-mfs-to-modern-rest-api-modernization",
     "title": "Modernizing IMS DC Message Format Service (MFS) Screens to REST & React Without Rewriting COBOL",
     "date": "2026-12-25",

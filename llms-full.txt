@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-25
+# Generated: 2026-12-26
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (115 Runbooks)
+## Production Mainframe Troubleshooting Index (116 Runbooks)
+- [Debugging ABEND S0C6 (Specification Exception) in COBOL & Assembler Subroutines Fix](https://stackmf.com/blog/cobol-s0c6-specification-exception-diagnostics.html): ABEND S0C6 triggers when a CPU instruction encounters invalid boundary alignment, an odd register specification, or corrupted CALL parameters passed between COBOL and Assembler. Learn how to trace the PSW and resolve alignment mismatches.
 - [Modernizing IMS DC Message Format Service (MFS) Screens to REST & React Without Rewriting COBOL](https://stackmf.com/blog/ims-dc-mfs-to-modern-rest-api-modernization.html): Thousands of mission-critical banking and insurance workflows still run behind 3270 IMS DC MFS screens. Learn how to bypass MFS terminal formatting cleanly using IMS Connect REST APIs and Zowe to power React/TypeScript web UIs without rewriting backend COBOL MPPs.
 - [Automating DB2 for z/OS Schema Checks & SQL Queries in CI/CD with Zowe CLI DB2 Plugin](https://stackmf.com/blog/zowe-cli-db2-plugin-devops-automation.html): Manual SPUFI/QMF validation slows mainframe database deployments. Learn how to install and configure @zowe/db2-for-zowe-cli to run automated DDL verification, BIND status checks, and catalog queries directly inside CI/CD pipelines.
 - [Fixing DB2 RID Pool Failures (DSNB409I / List Prefetch Fallback) in Complex Queries](https://stackmf.com/blog/db2-rid-pool-failures-list-prefetch-tuning.html): When DB2 List Prefetch or Hybrid Joins exhaust the RID Pool (MAXRBLK), DB2 silently falls back to sluggish tablespace scans, multiplying query CPU by 20x. Learn how to monitor IFCID 125/RID failures and size MAXRBLK cleanly.
