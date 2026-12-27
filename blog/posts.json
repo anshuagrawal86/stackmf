@@ -1,5 +1,22 @@
 [
   {
+    "slug": "db2-histogram-statistics-skewed-data-tuning",
+    "title": "Fixing Skewed Data Query Plans in DB2 for z/OS Using RUNSTATS HISTOGRAM & FREQVAL",
+    "date": "2026-12-27",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "RUNSTATS",
+      "HISTOGRAM",
+      "FREQVAL",
+      "Data Skew",
+      "Optimizer",
+      "SQL Tuning"
+    ],
+    "reading_time": "10 min read",
+    "tldr": "Uniform-distribution assumptions trick the DB2 optimizer into terrible tablespace scans when 99% of rows share a single status like 'CLOSED'. Learn how RUNSTATS COLGROUP FREQVAL and HISTOGRAM statistics give DB2 exact visibility into data skew."
+  },
+  {
     "slug": "cobol-s0c6-specification-exception-diagnostics",
     "title": "Debugging ABEND S0C6 (Specification Exception) in COBOL & Assembler Subroutines",
     "date": "2026-12-26",
