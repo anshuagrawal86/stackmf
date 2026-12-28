@@ -45,6 +45,20 @@
               hover: '#0043CE',
               light: '#387BFF',
               dark: '#002D9C'
+            },
+            amber: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              dark: '#D97706',
+              muted: 'rgba(245, 158, 11, 0.12)',
+              border: 'rgba(245, 158, 11, 0.3)'
+            },
+            emerald: {
+              DEFAULT: '#10B981',
+              light: '#34D399',
+              dark: '#059669',
+              muted: 'rgba(16, 185, 129, 0.12)',
+              border: 'rgba(16, 185, 129, 0.3)'
             }
           },
           fontFamily: {
@@ -69,6 +83,15 @@
         linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
     }
+    .industrial-card {
+      background-color: #0C0F15;
+      border: 1px solid #181E2C;
+      transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .industrial-card:hover {
+      border-color: #27334D;
+      background-color: #10151F;
+    }
   </style>
 </head>
 <body class="bg-[#080A0E] text-slate-300 min-h-screen relative antialiased selection:bg-[#0F62FE] selection:text-white">
@@ -86,7 +109,7 @@
           <span class="text-lg font-bold tracking-tight text-white flex items-center gap-1">
             STACK<span class="text-[#0F62FE]">//</span>MF
           </span>
-          <span class="text-[10px] font-mono tracking-widest uppercase text-slate-500 font-medium">Mainframe &bull; Legal Compliance</span>
+          <span class="text-[10px] font-mono tracking-widest uppercase text-slate-400 font-medium">Mainframe &bull; Legal Compliance</span>
         </div>
       </a>
 
@@ -99,6 +122,20 @@
           Contact Counsel
         </a>
       </nav>
+
+      <button id="mobileMenuBtn" type="button" class="md:hidden text-slate-400 hover:text-white p-2 rounded bg-[#0C0F15] border border-[#181E2C]" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0A0D14] border-b border-[#181E2C] px-5 py-4 space-y-3 font-medium text-xs text-slate-300">
+      <a href="/" class="block py-1.5 hover:text-white">Home</a>
+      <a href="/blog/" class="block py-1.5 hover:text-white">Knowledge Base</a>
+      <a href="/#mainframe-developers" class="block py-1.5 hover:text-white">Hire Developers</a>
+      <a href="/broadcom-replacement.html" class="block py-1.5 text-amber-400 font-semibold">Broadcom Replacement</a>
+      <a href="/#contact" class="block py-2.5 text-center bg-[#0F62FE] text-white rounded font-semibold mt-3">Contact Counsel</a>
     </div>
   </header>
 
@@ -155,7 +192,7 @@
     </section>
 
     <!-- Section 2 -->
-    <section id="warranty" class="mb-12">
+    <section id="warranty" class="mb-12 scroll-mt-24">
       <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 border-b border-[#181E2C] pb-3">
         <span class="text-[#387BFF] font-mono">02.</span> Technical Runbook &ldquo;AS IS&rdquo; Warranty &amp; Diagnostic Disclaimer
       </h2>
@@ -206,7 +243,7 @@
     </section>
 
     <!-- Section 5 -->
-    <section id="grievance" class="mb-12">
+    <section id="grievance" class="mb-12 scroll-mt-24">
       <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 border-b border-[#181E2C] pb-3">
         <span class="text-rose-400 font-mono">05.</span> Statutory Redressal Mechanism &amp; Grievance Officer
       </h2>
@@ -214,7 +251,7 @@
         <p>
           In accordance with Section 79 of the Indian Information Technology Act, 2000, and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as well as the United States Digital Millennium Copyright Act (17 U.S.C. &sect; 512), any inquiries, notices of alleged intellectual property infringement, or trademark concerns may be directed to our designated compliance contact:
         </p>
-        <div class="p-6 rounded-xl bg-[#0C0F15] border border-[#181E2C] font-mono text-xs space-y-2 text-slate-300">
+        <div class="industrial-card p-6 rounded-xl font-mono text-xs space-y-2 text-slate-300">
           <div class="text-white font-bold text-sm">Grievance &amp; IP Compliance Office:</div>
           <div><strong class="text-[#387BFF]">Entity:</strong> StackMF Technologies LLP</div>
           <div><strong class="text-[#387BFF]">Designated Officer:</strong> Legal &amp; Grievance Redressal Officer</div>
@@ -236,10 +273,10 @@
         </div>
         <span class="font-bold text-sm text-white">StackMF Technologies LLP</span>
       </div>
-      <p class="font-mono text-[11px] text-slate-500 mb-4 max-w-2xl mx-auto">
+      <p class="font-mono text-[11px] text-slate-400 mb-4 max-w-2xl mx-auto">
         &copy; 2026 StackMF Technologies LLP. All Rights Reserved. IBM, z/OS, CICS, Db2, IMS are trademarks of IBM Corp. Broadcom, CA-7, Endevor are trademarks of Broadcom Inc. All other marks belong to their respective owners and are used strictly under nominative fair use.
       </p>
-      <div class="flex items-center justify-center gap-4 font-mono text-[11px] text-slate-400">
+      <div class="flex items-center justify-center flex-wrap gap-4 font-mono text-[11px] text-slate-400">
         <a href="/" class="hover:text-white transition-colors">Home</a>
         <span>&bull;</span>
         <a href="/broadcom-replacement.html" class="hover:text-white transition-colors">Broadcom Replacement</a>
@@ -253,5 +290,15 @@
     </div>
   </footer>
 
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+  </script>
 </body>
 </html>

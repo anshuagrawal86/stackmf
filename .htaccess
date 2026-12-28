@@ -1,0 +1,54 @@
+AddDefaultCharset UTF-8
+Options -MultiViews -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS and consolidate www -> apex domain (allow Google Search Console verification files on www)
+  RewriteCond %{HTTP_HOST} ^www\.stackmf\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/google[a-zA-Z0-9]+\.html$
+  RewriteRule ^(.*)$ https://stackmf.com/$1 [R=301,L]
+
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # 2. Canonical Redirects (parity with app.py)
+  RewriteRule ^legal/?$ /legal.html [R=301,L]
+  RewriteRule ^broadcom-replacement/?$ /broadcom-replacement.html [R=301,L]
+  RewriteRule ^blog$ /blog/ [R=301,L]
+  RewriteRule ^blog/resolving-abend-s0c7-data-exception-cobol(\.html)?$ /blog/soc7-data-exception-cobol-packed-decimal.html [R=301,L]
+
+  # Redirect extensionless /blog/<slug> to canonical /blog/<slug>.html if file exists
+  RewriteCond %{REQUEST_URI} ^/blog/([^/.]+)/?$
+  RewriteCond %{DOCUMENT_ROOT}/blog/%1.html -f
+  RewriteRule ^blog/([^/.]+)/?$ /blog/$1.html [R=301,L]
+
+  # 3. Contact Form API Route -> PHP handler
+  RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
+
+  # 4. Block access to sensitive / non-web files if present
+  RewriteRule ^data(/.*)?$ - [F,L,NC]
+  RewriteRule ^api/data(/.*)?$ - [F,L,NC]
+  RewriteRule ^scripts(/.*)?$ - [F,L,NC]
+  RewriteRule ^\.(git|github|dockerignore|env) - [F,L,NC]
+  RewriteRule ^(leads\.json|hits\.json|app\.py|Dockerfile|requirements\.txt|blog-config\.json)$ - [F,L,NC]
+  RewriteRule \.(sh|md|py)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml application/xhtml+xml application/json text/css application/javascript application/x-javascript
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt|llms-full\.txt)$">
+    Header set Cache-Control "public, max-age=1800"
+  </FilesMatch>
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>

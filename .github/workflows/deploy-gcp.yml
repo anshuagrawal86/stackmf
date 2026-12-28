@@ -1,16 +1,8 @@
-name: Deploy to Google Cloud Run (100% Free Tier)
+name: Deploy to Google Cloud Run (Legacy / Manual Only)
 
+# Disabled automatic triggers: production hosting moved back to Hostinger (.github/workflows/deploy.yml)
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Autonomous Daily Mainframe Blog Publisher"]
-    types:
-      - completed
-    branches:
-      - main
 
 env:
   PROJECT_ID: serviceapartments
@@ -26,40 +18,20 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Check if deployment is needed
-        id: check
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_run" ]; then
-            COMMIT_TIME=$(git log -1 --format=%ct)
-            NOW_TIME=$(date +%s)
-            AGE=$((NOW_TIME - COMMIT_TIME))
-            echo "Latest commit age: ${AGE}s"
-            if [ "$AGE" -gt 900 ]; then
-              echo "No new commit from daily-blog run. Skipping redundant Cloud Run deployment."
-              echo "skip=true" >> $GITHUB_OUTPUT
-              exit 0
-            fi
-          fi
-          echo "skip=false" >> $GITHUB_OUTPUT
-
       - name: Authenticate to Google Cloud
-        if: steps.check.outputs.skip != 'true'
         id: auth
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
       - name: Set up Cloud SDK
-        if: steps.check.outputs.skip != 'true'
         uses: google-github-actions/setup-gcloud@v2
 
       - name: Ensure Storage Bucket Exists
-        if: steps.check.outputs.skip != 'true'
         run: |
           gcloud storage buckets create gs://${{ env.PROJECT_ID }}-stackmf-data --location=${{ env.REGION }} || true
 
       - name: Deploy to Cloud Run
-        if: steps.check.outputs.skip != 'true'
         id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
         with:
@@ -77,10 +49,8 @@ jobs:
             --concurrency=80
             --min-instances=0
             --max-instances=2
-            
 
       - name: Show Live Service URL
-        if: steps.check.outputs.skip != 'true'
         run: |
           echo "========================================================="
           echo "🚀 StackMF successfully deployed to Google Cloud Run!"

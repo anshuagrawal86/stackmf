@@ -101,7 +101,7 @@ def optimize_response(response):
     """Applies gzip compression and smart cache headers for faster Core Web Vitals and crawl efficiency."""
     if request.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
-    elif response.status_code == 200 and not response.headers.get('Cache-Control'):
+    elif response.status_code == 200 and response.headers.get('Cache-Control') in (None, '', 'no-cache'):
         if request.path in ('/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt'):
             response.headers['Cache-Control'] = 'public, max-age=1800'
         elif response.mimetype == 'text/html':
@@ -114,10 +114,13 @@ def optimize_response(response):
     if (
         compressible
         and 'gzip' in accept_encoding.lower()
-        and not response.direct_passthrough
         and 'Content-Encoding' not in response.headers
         and 200 <= response.status_code < 300
+        and response.status_code != 206
     ):
+        # Flask's send_from_directory sets direct_passthrough=True; disable it so get_data() can compress the payload.
+        if response.direct_passthrough:
+            response.direct_passthrough = False
         body = response.get_data()
         if len(body) > 500:
             buf = io.BytesIO()
@@ -127,6 +130,7 @@ def optimize_response(response):
             response.set_data(compressed)
             response.headers['Content-Encoding'] = 'gzip'
             response.headers['Content-Length'] = len(compressed)
+            response.headers.pop('Accept-Ranges', None)
             vary = response.headers.get('Vary')
             response.headers['Vary'] = f"{vary}, Accept-Encoding" if vary and 'Accept-Encoding' not in vary else 'Accept-Encoding'
     return response

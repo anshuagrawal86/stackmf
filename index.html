@@ -1549,7 +1549,7 @@ export const useAccount = (id: string) =&gt;
               <span class="px-2.5 py-0.5 rounded bg-[#080A0E] border border-[#181E2C] text-[10px] font-mono uppercase tracking-wider text-[#387BFF] font-bold">
                 Nordic P&amp;C Insurance
               </span>
-              <span class="text-[10px] font-mono text-slate-500">PRIOR DELIVERY</span>
+              <span class="text-[10px] font-mono text-slate-400">PRIOR DELIVERY</span>
             </div>
             <h3 class="text-lg font-bold text-white mb-2">Tryg &amp; Trygg-Hansa</h3>
             <p class="text-xs text-slate-400 leading-relaxed mb-4">
@@ -1570,7 +1570,7 @@ export const useAccount = (id: string) =&gt;
               <span class="px-2.5 py-0.5 rounded bg-[#080A0E] border border-[#181E2C] text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
                 US Air-Cargo Fintech
               </span>
-              <span class="text-[10px] font-mono text-slate-500">PRIOR DELIVERY</span>
+              <span class="text-[10px] font-mono text-slate-400">PRIOR DELIVERY</span>
             </div>
             <h3 class="text-lg font-bold text-white mb-2">CargoSprint</h3>
             <p class="text-xs text-slate-400 leading-relaxed mb-4">
@@ -1591,7 +1591,7 @@ export const useAccount = (id: string) =&gt;
               <span class="px-2.5 py-0.5 rounded bg-[#080A0E] border border-[#181E2C] text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">
                 Enterprise Financial Core
               </span>
-              <span class="text-[10px] font-mono text-slate-500">ARCHITECTURAL SCOPE</span>
+              <span class="text-[10px] font-mono text-slate-400">ARCHITECTURAL SCOPE</span>
             </div>
             <h3 class="text-lg font-bold text-white mb-2">Tier-1 Banking &amp; ISV Migrations</h3>
             <p class="text-xs text-slate-400 leading-relaxed mb-4">
@@ -1607,7 +1607,7 @@ export const useAccount = (id: string) =&gt;
 
       </div>
 
-      <p class="mt-8 text-center font-mono text-[11px] text-slate-500 max-w-4xl mx-auto leading-relaxed">
+      <p class="mt-8 text-center font-mono text-[11px] text-slate-400 max-w-4xl mx-auto leading-relaxed">
         * Attribution Note: Organization names cited above reflect the prior production engineering and architecture experience of StackMF&rsquo;s founding leadership and principal engineers. All names and marks remain the property of their respective owners, are referenced strictly for factual career context under nominative fair use, and do not imply corporate endorsement, partnership, or sponsorship.
       </p>
 
@@ -2512,10 +2512,15 @@ export const useAccount = (id: string) =&gt;
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       const feedback = document.getElementById('formFeedback');
-      
+      const defaultBtnText = btn ? (btn.dataset.defaultText || btn.textContent.trim()) : '';
+
       if (btn) {
+        btn.dataset.defaultText = defaultBtnText;
         btn.disabled = true;
-        btn.innerText = 'Transmitting Request...';
+        btn.textContent = 'Transmitting Request...';
+      }
+      if (feedback) {
+        feedback.classList.add('hidden');
       }
 
       const nameEl = document.getElementById('formName');
@@ -2532,24 +2537,57 @@ export const useAccount = (id: string) =&gt;
         message: messageEl ? messageEl.value : ''
       };
 
+      const showFeedback = (message, isError) => {
+        if (!feedback) return;
+        feedback.classList.remove('hidden', 'border-emerald-500/40', 'text-emerald-400', 'border-rose-500/40', 'text-rose-400');
+        feedback.classList.add(isError ? 'border-rose-500/40' : 'border-emerald-500/40', isError ? 'text-rose-400' : 'text-emerald-400');
+        feedback.setAttribute('role', isError ? 'alert' : 'status');
+        feedback.setAttribute('aria-live', isError ? 'assertive' : 'polite');
+        feedback.textContent = message;
+      };
+
       try {
-        // Save to our backend (Google Cloud Storage)
+        // Submit to StackMF contact API
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        
-        if (btn) btn.classList.add('hidden');
-        if (feedback) {
-          feedback.classList.remove('hidden');
-          if (data.message) feedback.innerText = data.message;
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
         }
-      } catch (err) {
-        // Fallback for static environments
+
+        if (!res.ok || data.success === false) {
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('hidden');
+            btn.textContent = defaultBtnText;
+          }
+          showFeedback(
+            data.error || 'Unable to submit your request right now. Please try again or email contact@stackmf.com directly.',
+            true
+          );
+          return;
+        }
+
         if (btn) btn.classList.add('hidden');
-        if (feedback) feedback.classList.remove('hidden');
+        showFeedback(
+          data.message || 'Thank you! Your request has been transmitted. Our principal architects will contact you within 4 hours.',
+          false
+        );
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('hidden');
+          btn.textContent = defaultBtnText;
+        }
+        showFeedback(
+          'Network error while submitting your request. Please check your connection and try again, or email contact@stackmf.com directly.',
+          true
+        );
       }
     }
     window.handleFormSubmit = handleFormSubmit;

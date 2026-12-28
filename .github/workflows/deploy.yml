@@ -89,16 +89,38 @@ jobs:
           print("All validation checks passed successfully!")
           EOF
 
+      - name: Run Full Site Verification Suite
+        run: |
+          python scripts/verify_site.py
+
+      - name: Check PHP Syntax (api/contact.php)
+        run: |
+          if command -v php >/dev/null 2>&1; then
+            php -l api/contact.php
+          else
+            echo "php not installed; skipping syntax check."
+          fi
+
   # -----------------------------------------------------------
-  # Stage 2: Deploy to Hostinger via FTPS (Disabled - Migrated to Cloud Run)
+  # Stage 2: Deploy to Hostinger via FTPS (Primary Production Target)
   # -----------------------------------------------------------
   deploy-hostinger:
     name: Deploy to Hostinger (stackmf.com)
     needs: validate
-    if: false
-    continue-on-error: true
+    if: (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
+      - name: Verify Hostinger FTPS Secrets
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
+            echo "ERROR: Missing HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME, or HOSTINGER_FTP_PASSWORD secret in GitHub repository settings."
+            exit 1
+          fi
+
       - name: Checkout Source Code
         uses: actions/checkout@v4
         with:
@@ -112,17 +134,30 @@ jobs:
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           port: ${{ secrets.HOSTINGER_FTP_PORT || 21 }}
           protocol: ftps
-          server-dir: ${{ secrets.HOSTINGER_TARGET_DIR || 'public_html/' }}
+          server-dir: ${{ secrets.HOSTINGER_TARGET_DIR || '/public_html/' }}
           dangerous-clean-slate: false
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
+            **/__pycache__/**
+            **/*.pyc
+            **/.dockerignore
+            **/app.py
+            **/*.py
+            **/*.sh
+            **/*.md
+            **/Dockerfile
+            **/requirements.txt
+            **/blog-config.json
+            **/scripts/**
+            **/data/**
+            **/api/data/**
             **/DEPLOYMENT_AND_SEO_DOMINATION_GUIDE.md
             **/README.md
 
   # -----------------------------------------------------------
-  # Stage 3: Deploy Backup / Staging Mirror to GitHub Pages (Disabled - Cloud Run Primary)
+  # Stage 3: Deploy Backup / Staging Mirror to GitHub Pages (Disabled - Hostinger Primary)
   # -----------------------------------------------------------
   deploy-github-pages:
     name: Deploy Preview to GitHub Pages

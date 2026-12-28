@@ -65,6 +65,20 @@
               hover: '#0043CE',
               light: '#387BFF',
               dark: '#002D9C'
+            },
+            amber: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              dark: '#D97706',
+              muted: 'rgba(245, 158, 11, 0.12)',
+              border: 'rgba(245, 158, 11, 0.3)'
+            },
+            emerald: {
+              DEFAULT: '#10B981',
+              light: '#34D399',
+              dark: '#059669',
+              muted: 'rgba(16, 185, 129, 0.12)',
+              border: 'rgba(16, 185, 129, 0.3)'
             }
           },
           fontFamily: {
@@ -179,7 +193,7 @@
           <span class="text-lg font-bold tracking-tight text-white flex items-center gap-1">
             STACK<span class="text-[#0F62FE]">//</span>MF
           </span>
-          <span class="text-[10px] font-mono tracking-widest uppercase text-slate-500 font-medium">Broadcom Replacement Pods</span>
+          <span class="text-[10px] font-mono tracking-widest uppercase text-slate-400 font-medium">Broadcom Replacement Pods</span>
         </div>
       </a>
 
@@ -198,6 +212,23 @@
           Book Assessment
         </a>
       </nav>
+
+      <button id="mobileMenuBtn" type="button" class="md:hidden text-slate-400 hover:text-white p-2 rounded bg-[#0C0F15] border border-[#181E2C]" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0A0D14] border-b border-[#181E2C] px-5 py-4 space-y-3 font-medium text-xs text-slate-300">
+      <a href="/" class="block py-1.5 hover:text-white">Home</a>
+      <a href="/broadcom-replacement.html" class="block py-1.5 text-[#387BFF] font-semibold">Broadcom Replacement</a>
+      <a href="/blog/" class="flex py-1.5 hover:text-white items-center justify-between">
+        <span>Knowledge Base</span>
+        <span class="px-1.5 py-0.5 rounded bg-[#0F62FE]/10 text-[#387BFF] font-mono text-[10px] border border-[#0F62FE]/25">96+ Runbooks</span>
+      </a>
+      <a href="/#tco-calculator" class="block py-1.5 text-amber-400 font-mono">TCO Calculator</a>
+      <a href="/#contact" class="block py-2.5 text-center bg-[#0F62FE] text-white rounded font-semibold mt-3">Book Assessment</a>
     </div>
   </header>
 
@@ -344,8 +375,8 @@
           </p>
           <div class="pt-3 border-t border-[#181E2C] flex items-center justify-between text-xs font-mono">
             <a href="/blog/automating-ca7-migration-to-stonebranch-controlm.html" class="text-[#387BFF] hover:underline inline-flex items-center gap-1.5 font-medium">
-              <i class="fa-solid fa-book-bookmark text-[10px]"></i>
-              <span>View Technical Runbook: Automating CA-7 Migration to Stonebranch</span> &rarr;
+              <i class="fa-solid fa-book-bookmark text-[10px] shrink-0"></i>
+              <span>View Technical Runbook: Automating CA-7 Migration to Stonebranch &rarr;</span>
             </a>
           </div>
         </div>
@@ -367,8 +398,8 @@
           </p>
           <div class="pt-3 border-t border-[#181E2C] flex items-center justify-between text-xs font-mono">
             <a href="/blog/replacing-broadcom-endevor-with-git-zowe.html" class="text-[#387BFF] hover:underline inline-flex items-center gap-1.5 font-medium">
-              <i class="fa-solid fa-book-bookmark text-[10px]"></i>
-              <span>View Technical Runbook: Replacing Broadcom Endevor with Git &amp; Zowe</span> &rarr;
+              <i class="fa-solid fa-book-bookmark text-[10px] shrink-0"></i>
+              <span>View Technical Runbook: Replacing Broadcom Endevor with Git &amp; Zowe &rarr;</span>
             </a>
           </div>
         </div>
@@ -390,8 +421,8 @@
           </p>
           <div class="pt-3 border-t border-[#181E2C] flex items-center justify-between text-xs font-mono">
             <a href="/blog/vscode-zowe-explorer-setup-enterprise-sso.html" class="text-[#387BFF] hover:underline inline-flex items-center gap-1.5 font-medium">
-              <i class="fa-solid fa-book-bookmark text-[10px]"></i>
-              <span>View Technical Runbook: Configuring VS Code Zowe Explorer &amp; SSO</span> &rarr;
+              <i class="fa-solid fa-book-bookmark text-[10px] shrink-0"></i>
+              <span>View Technical Runbook: Configuring VS Code Zowe Explorer &amp; SSO &rarr;</span>
             </a>
           </div>
         </div>
@@ -430,8 +461,8 @@
           </p>
           <div class="pt-3 border-t border-[#181E2C] flex items-center justify-between text-xs font-mono">
             <a href="/blog/ezt-to-imu-automated-migration-guide.html" class="text-[#387BFF] hover:underline inline-flex items-center gap-1.5 font-medium">
-              <i class="fa-solid fa-book-bookmark text-[10px]"></i>
-              <span>View Technical Runbook: Converting CA-Easytrieve Plus to COBOL via IBM IMU</span> &rarr;
+              <i class="fa-solid fa-book-bookmark text-[10px] shrink-0"></i>
+              <span>View Technical Runbook: Converting CA-Easytrieve Plus to COBOL via IBM IMU &rarr;</span>
             </a>
           </div>
         </div>
@@ -445,7 +476,7 @@
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">The StackMF 4-Phase Migration Methodology</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="industrial-card p-5 rounded-xl">
           <div class="w-8 h-8 rounded bg-[#0F62FE]/15 border border-[#0F62FE]/30 text-[#387BFF] flex items-center justify-center font-bold text-sm font-mono mb-4">01</div>
           <h3 class="text-base font-bold text-white mb-2">Inventory Discovery</h3>
@@ -534,10 +565,10 @@
   <!-- Footer -->
   <footer class="border-t border-[#181E2C] bg-[#05070A] text-slate-400 py-12 text-xs relative z-10">
     <div class="max-w-7xl mx-auto px-4 text-center">
-      <p class="font-mono text-xs text-slate-500 mb-2">
+      <p class="font-mono text-xs text-slate-400 mb-2">
         &copy; 2026 StackMF Technologies LLP &bull; Enterprise Mainframe Modernization &amp; Broadcom Replacement Pods.
       </p>
-      <p class="font-mono text-[10px] text-slate-600 mb-4 max-w-2xl mx-auto">
+      <p class="font-mono text-[10px] text-slate-400 mb-4 max-w-2xl mx-auto">
         IBM, z/OS, CICS, Db2, IMS, Broadcom, CA-7, Endevor, Control-M, Stonebranch, ChangeMan, and Zowe are trademarks of their respective owners, used under nominative fair use.
       </p>
       <div class="flex items-center justify-center flex-wrap gap-4 text-xs font-mono text-slate-400">
@@ -556,5 +587,15 @@
     </div>
   </footer>
 
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+  </script>
 </body>
 </html>
