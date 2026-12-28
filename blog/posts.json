@@ -1,5 +1,21 @@
 [
   {
+    "slug": "endevor-quick-edit-vs-batch-scl-promotions",
+    "title": "Endevor Promotion Bottlenecks: Batch SCL Packages vs. Quick Edit & Git Workflow Migration",
+    "date": "2026-12-28",
+    "category": "DevOps & Automation",
+    "tags": [
+      "Broadcom Endevor",
+      "SCL",
+      "Quick Edit",
+      "Packages",
+      "Git Migration",
+      "DevOps"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Developers relying on Endevor Quick Edit dialogs trigger package lock contention and manual approvals during release windows. Learn how to automate Endevor promotion via Batch SCL (`ENBP1000`) and transition cleanly to Git Pull Requests."
+  },
+  {
     "slug": "db2-histogram-statistics-skewed-data-tuning",
     "title": "Fixing Skewed Data Query Plans in DB2 for z/OS Using RUNSTATS HISTOGRAM & FREQVAL",
     "date": "2026-12-27",
