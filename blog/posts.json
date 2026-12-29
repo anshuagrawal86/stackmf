@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cics-json-web-services-pipeline-tuning",
+    "title": "Troubleshooting CICS JSON Web Services Pipelines: DFHPI0401 & Codepage Translation Errors",
+    "date": "2026-12-29",
+    "category": "Modernisation & Cloud",
+    "tags": [
+      "CICS",
+      "JSON",
+      "REST API",
+      "DFHPI0401",
+      "PIPELINE",
+      "CCSID",
+      "Modernisation"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "Native CICS JSON pipelines (DFHJS2LS) connect cloud REST consumers directly to COBOL COMMAREAs/Channels, but CCSID mismatches and schema truncation trigger DFHPI0401 failures. Learn how to debug CICS URIMAPs, WEBSERVICEs, and CCSID conversion."
+  },
+  {
     "slug": "endevor-quick-edit-vs-batch-scl-promotions",
     "title": "Endevor Promotion Bottlenecks: Batch SCL Packages vs. Quick Edit & Git Workflow Migration",
     "date": "2026-12-28",
