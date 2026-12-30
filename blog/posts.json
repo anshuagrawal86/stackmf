@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cobol-file-status-46-47-read-past-eof",
+    "title": "Fixing COBOL File Status 46 & 47: Sequential READ Past EOF and Closed-File Operations",
+    "date": "2026-12-30",
+    "category": "ABENDS & Diagnostics",
+    "tags": [
+      "COBOL",
+      "File Status 46",
+      "File Status 47",
+      "READ",
+      "EOF",
+      "QSAM",
+      "VSAM"
+    ],
+    "reading_time": "7 min read",
+    "tldr": "COBOL File Status 46 and 47 occur when a program issues READ after reaching end-of-file (status 10) or attempts READ/START on an unopened file. Learn how to structure prime-read loops cleanly so file control errors never corrupt batch runs."
+  },
+  {
     "slug": "cics-json-web-services-pipeline-tuning",
     "title": "Troubleshooting CICS JSON Web Services Pipelines: DFHPI0401 & Codepage Translation Errors",
     "date": "2026-12-29",

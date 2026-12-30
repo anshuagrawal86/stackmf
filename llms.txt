@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2026-12-29
+# Generated: 2026-12-30
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (119 Runbooks)
+## Production Mainframe Troubleshooting Index (120 Runbooks)
+- [Fixing COBOL File Status 46 & 47: Sequential READ Past EOF and Closed-File Operations Fix](https://stackmf.com/blog/cobol-file-status-46-47-read-past-eof.html): COBOL File Status 46 and 47 occur when a program issues READ after reaching end-of-file (status 10) or attempts READ/START on an unopened file. Learn how to structure prime-read loops cleanly so file control errors never corrupt batch runs.
 - [Troubleshooting CICS JSON Web Services Pipelines: DFHPI0401 & Codepage Translation Errors](https://stackmf.com/blog/cics-json-web-services-pipeline-tuning.html): Native CICS JSON pipelines (DFHJS2LS) connect cloud REST consumers directly to COBOL COMMAREAs/Channels, but CCSID mismatches and schema truncation trigger DFHPI0401 failures. Learn how to debug CICS URIMAPs, WEBSERVICEs, and CCSID conversion.
 - [Endevor Promotion Bottlenecks: Batch SCL Packages vs. Quick Edit & Git Workflow Migration](https://stackmf.com/blog/endevor-quick-edit-vs-batch-scl-promotions.html): Developers relying on Endevor Quick Edit dialogs trigger package lock contention and manual approvals during release windows. Learn how to automate Endevor promotion via Batch SCL (`ENBP1000`) and transition cleanly to Git Pull Requests.
 - [Fixing Skewed Data Query Plans in DB2 for z/OS Using RUNSTATS HISTOGRAM & FREQVAL](https://stackmf.com/blog/db2-histogram-statistics-skewed-data-tuning.html): Uniform-distribution assumptions trick the DB2 optimizer into terrible tablespace scans when 99% of rows share a single status like 'CLOSED'. Learn how RUNSTATS COLGROUP FREQVAL and HISTOGRAM statistics give DB2 exact visibility into data skew.
