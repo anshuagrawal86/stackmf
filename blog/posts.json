@@ -1,5 +1,22 @@
 [
   {
+    "slug": "db2-sqlcode-180-181-invalid-date-timestamp",
+    "title": "Resolving DB2 SQLCODE -180 & -181: Invalid Date, Time, and Timestamp Strings in COBOL",
+    "date": "2026-12-31",
+    "category": "DB2 SQL & Performance",
+    "tags": [
+      "DB2",
+      "SQLCODE -180",
+      "SQLCODE -181",
+      "DATE",
+      "TIMESTAMP",
+      "COBOL",
+      "Data Validation"
+    ],
+    "reading_time": "8 min read",
+    "tldr": "DB2 SQLCODE -180 and -181 halt batch ETL jobs when COBOL host variables pass malformed date strings, spaces, or impossible calendar dates like Feb 30. Learn how to validate dates using COBOL INTRINSIC FUNCTIONS and ISO-8601 formatting."
+  },
+  {
     "slug": "cobol-file-status-46-47-read-past-eof",
     "title": "Fixing COBOL File Status 46 & 47: Sequential READ Past EOF and Closed-File Operations",
     "date": "2026-12-30",
