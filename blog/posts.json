@@ -1,5 +1,21 @@
 [
   {
+    "slug": "telon-to-cobol-cics-modernization-strategy",
+    "title": "Decommissioning Broadcom Telon: Converting Telon TDF Screens & Batch Drivers to Native COBOL/CICS",
+    "date": "2027-01-01",
+    "category": "Modernisation & Cloud",
+    "tags": [
+      "Telon",
+      "COBOL",
+      "CICS",
+      "BMS",
+      "Modernisation",
+      "Broadcom Replacement"
+    ],
+    "reading_time": "11 min read",
+    "tldr": "Broadcom Telon locks legacy banking applications behind proprietary TDF generators and obscure custom exits. Learn a proven, zero-downtime strategy to freeze Telon code generation, extract readable native COBOL/CICS programs, and retire Telon licenses."
+  },
+  {
     "slug": "db2-sqlcode-180-181-invalid-date-timestamp",
     "title": "Resolving DB2 SQLCODE -180 & -181: Invalid Date, Time, and Timestamp Strings in COBOL",
     "date": "2026-12-31",
