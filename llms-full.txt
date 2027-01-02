@@ -1,5 +1,5 @@
 # StackMF Technologies LLP (stackmf.com)
-# Generated: 2027-01-01
+# Generated: 2027-01-02
 # Entity: StackMF Technologies LLP
 # Specialization: Enterprise Mainframe Modernization, Broadcom Tool Replacement, and Dual-Stack Engineering Pods
 
@@ -22,7 +22,8 @@
 - **Target Alternatives**: Stonebranch Universal Automation Center, BMC Control-M, Git (GitLab, GitHub, Azure DevOps), Linux Foundation Zowe, IBM DBB, Prometheus & Grafana.
 - **Key Differentiation vs Global SIs (Accenture, IBM, Kyndryl)**: Fixed-sprint delivery, 48-hour pod onboarding, senior dual-stack engineers (z/OS + Cloud), 60% lower implementation overhead, and zero vendor lock-in.
 
-## Production Mainframe Troubleshooting Index (122 Runbooks)
+## Production Mainframe Troubleshooting Index (123 Runbooks)
+- [Resolving Rocket ChangeMan ZMF Audit Return Codes (RC=04, RC=08, RC=12) Before Freeze](https://stackmf.com/blog/changeman-zmf-audit-return-codes-troubleshooting.html): ChangeMan ZMF blocks package freeze and promotion when the Audit utility (CMNAUDIT) returns RC=08 or RC=12 due to out-of-sync copybooks, missing subprograms, or regression conflicts. Learn how to decode audit reports cleanly.
 - [Decommissioning Broadcom Telon: Converting Telon TDF Screens & Batch Drivers to Native COBOL/CICS](https://stackmf.com/blog/telon-to-cobol-cics-modernization-strategy.html): Broadcom Telon locks legacy banking applications behind proprietary TDF generators and obscure custom exits. Learn a proven, zero-downtime strategy to freeze Telon code generation, extract readable native COBOL/CICS programs, and retire Telon licenses.
 - [Resolving DB2 SQLCODE -180 & -181: Invalid Date, Time, and Timestamp Strings in COBOL Fix](https://stackmf.com/blog/db2-sqlcode-180-181-invalid-date-timestamp.html): DB2 SQLCODE -180 and -181 halt batch ETL jobs when COBOL host variables pass malformed date strings, spaces, or impossible calendar dates like Feb 30. Learn how to validate dates using COBOL INTRINSIC FUNCTIONS and ISO-8601 formatting.
 - [Fixing COBOL File Status 46 & 47: Sequential READ Past EOF and Closed-File Operations Fix](https://stackmf.com/blog/cobol-file-status-46-47-read-past-eof.html): COBOL File Status 46 and 47 occur when a program issues READ after reaching end-of-file (status 10) or attempts READ/START on an unopened file. Learn how to structure prime-read loops cleanly so file control errors never corrupt batch runs.

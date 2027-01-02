@@ -1,5 +1,21 @@
 [
   {
+    "slug": "changeman-zmf-audit-return-codes-troubleshooting",
+    "title": "Resolving Rocket ChangeMan ZMF Audit Return Codes (RC=04, RC=08, RC=12) Before Freeze",
+    "date": "2027-01-02",
+    "category": "DevOps & Automation",
+    "tags": [
+      "ChangeMan ZMF",
+      "CMN",
+      "Audit",
+      "Return Code 12",
+      "Promotion",
+      "DevOps"
+    ],
+    "reading_time": "9 min read",
+    "tldr": "ChangeMan ZMF blocks package freeze and promotion when the Audit utility (CMNAUDIT) returns RC=08 or RC=12 due to out-of-sync copybooks, missing subprograms, or regression conflicts. Learn how to decode audit reports cleanly."
+  },
+  {
     "slug": "telon-to-cobol-cics-modernization-strategy",
     "title": "Decommissioning Broadcom Telon: Converting Telon TDF Screens & Batch Drivers to Native COBOL/CICS",
     "date": "2027-01-01",
